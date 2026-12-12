@@ -4,8 +4,8 @@ Summaries, in my own words, of the design guidance read while building this site
 
 | File | Source | Licence as found | Used? |
 |---|---|---|---|
-| `01-anthropic-frontend-design.md` | https://github.com/anthropics/skills (skills/frontend-design) | The skill's front matter points to a LICENSE.txt; I did not read that file | Yes, the main process |
-| `02-vercel-web-interface-guidelines.md` | https://github.com/vercel-labs/web-interface-guidelines | Not stated in the README I read; check the repository before reusing text | Yes, as a checklist |
+| `01-anthropic-frontend-design.md` | https://github.com/anthropics/skills (skills/frontend-design) | Apache-2.0 (LICENSE.txt in the skill folder) | Yes, the main process |
+| `02-vercel-web-interface-guidelines.md` | https://github.com/vercel-labs/web-interface-guidelines | MIT (LICENSE in the repository) | Yes, as a checklist |
 | `03-practical-typography.md` | https://practicaltypography.com/typography-in-ten-minutes.html | A copyrighted web book by Matthew Butterick; no open licence | Yes, for type sizes and measure |
 | `04-impeccable.md` | https://github.com/pbakaus/impeccable | Apache-2.0 per its README | Yes, its anti-pattern list |
 

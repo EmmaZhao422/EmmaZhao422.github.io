@@ -1,5 +1,5 @@
 {
-  "_readme": "All words on the site live in this file. Edit, then run `python3 build.py`. Any item may be plain text or an object {\"t\": text, \"src\": where the fact comes from}. `src` is never shown on the site; it feeds the claims table (python3 tools/claims.py). Source keys: R = base_resume.md line, E = evidence_library.md line, L = LinkedIn backup line, GH = the project's README on GitHub, WEB = the live project page, BRIEF = Emma's instructions for this site (2026-12-12).",
+  "_readme": "All words on the site live in this file. (WEB sources were re-read from the downloaded pages on 2026-12-12.) Edit, then run `python3 build.py`. Any item may be plain text or an object {\"t\": text, \"src\": where the fact comes from}. `src` is never shown on the site; it feeds the claims table (python3 tools/claims.py). Source keys: R = base_resume.md line, E = evidence_library.md line, L = LinkedIn backup line, GH = the project's README on GitHub, WEB = the live project page, BRIEF = Emma's instructions for this site (2026-12-12).",
 
   "site": {
     "name": "Emma Zhao",
@@ -253,7 +253,7 @@
       "review_label": "Attribution",
       "review": {"t": "The idea and the product decisions are mine. The first version of the code was written by an AI coding assistant from my description.", "src": "GH sidenote README Who made what"},
       "problem": [
-        {"t": "When my mind wandered while studying, trying harder to concentrate did not help. Having somewhere to park the thought, so it could wait, did.", "src": "WEB sidenote about.html"}
+        {"t": "Most study tools help with the material. Sidenote is for the moment the mind leaves it. For some people that happens constantly, and trying harder to concentrate does not fix it. Having somewhere to put the thought, so it can wait, does.", "src": "WEB sidenote about.html (Why it exists)"}
       ],
       "built": [
         {"t": "Five minutes to get ready: name the goal, split it into up to three steps, empty your head.", "src": "GH sidenote README What it does"},
@@ -300,6 +300,13 @@
       "kicker": {"t": "A longitudinal database of job postings from the top 50 pharma companies, read from public ATS endpoints: posting lifecycles, skill and modality extraction, survival analysis.", "src": "BRIEF"},
       "status": "In development",
       "link": "pharma_talent_atlas"
+    },
+    {
+      "title": "Agent Office",
+      "kicker": {"t": "A small 3D office where my Claude agents work on a schedule: a job-posting verifier, a market-event analyst, a crawl operator, a fact-checker, a Notion keeper and others. Their real activity log drives the scene.", "src": "BRIEF (coordinator update, 2026-12-12); GH agent-office README"},
+      "status": "In development",
+      "link": "agent_office",
+      "live": "agent_office_live"
     }
   ],
 

@@ -185,6 +185,7 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .entry h3 a::after { content: ""; position: absolute; inset: 0; }
 .entry:hover, .entry:focus-within { background: var(--surface); }
 .entry:hover h3 a { color: var(--accent); }
+.entry .raised { position: relative; z-index: 1; padding-block: 0.3rem; }
 .entry .kicker { max-width: 36rem; }
 .state { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; align-items: baseline; }
 .check { font-family: var(--sans); font-stretch: 86%; font-size: 0.92rem; line-height: 1.3; color: var(--ink); }

@@ -49,12 +49,12 @@ Notes on `site.json`:
 
 - An item is either plain text or `{"t": "the text", "src": "where the fact comes from"}`. `src` is never shown on the site. Keep it up to date; it is how a claim gets traced.
 - To add a case study, copy one object in the `work` list, give it a new `slug`, and rebuild. The page, the index row, the sitemap entry and the previous/next links follow.
-- The two projects in development are in `in_development`; their links are `pharma_event_radar` and `pharma_talent_atlas` in `links.json`. When one goes live, change its link there, or move it into `work` with a full case study.
+- The three projects in development are in `in_development`; their links are `pharma_event_radar`, `pharma_talent_atlas`, `agent_office` and `agent_office_live` in `links.json`. When one goes live, change its link there, or move it into `work` with a full case study.
 - Leave a link empty (`""`) in `links.json` to hide it. LinkedIn is empty for now (see below).
 
 ## Deploy to GitHub Pages
 
-1. Create a public repository named exactly `EmmaZhao422.github.io`.
+1. The repository `EmmaZhao422/EmmaZhao422.github.io` already exists (created 2026-12-12).
 2. Push this folder to its `main` branch:
 
    ```bash
@@ -65,7 +65,7 @@ Notes on `site.json`:
 3. In the repository: Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 4. Wait a minute, then open https://emmazhao422.github.io/.
 
-The existing project sites (`/trial-watch/`, `/outbound/`, `/glp1-writers/`, `/sidenote/`, `/earth-diary/`) are served from their own repositories and keep working. Do not create folders with those names in this repository; a folder here would take over that address.
+The existing project sites (`/trial-watch/`, `/outbound/`, `/glp1-writers/`, `/sidenote/`, `/earth-diary/`, `/pharma-event-radar/`, `/pharma-talent-atlas/`, `/agent-office/`) are served from their own repositories and keep working. Do not create folders with those names in this repository; a folder here would take over that address.
 
 Everything in the repository is public once deployed, including `content/site.json` (with its source notes) and `design-notes/`.
 

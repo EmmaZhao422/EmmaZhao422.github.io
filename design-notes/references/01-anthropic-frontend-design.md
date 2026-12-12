@@ -1,6 +1,6 @@
 # Anthropic frontend-design skill
 
-Source: https://github.com/anthropics/skills/tree/main/skills/frontend-design (also loaded as a skill in the build session). Licence: see the LICENSE.txt in that folder; not read here.
+Source: https://github.com/anthropics/skills/tree/main/skills/frontend-design (also loaded as a skill in the build session). Licence: Apache-2.0 (LICENSE.txt in that folder).
 
 What I took from it:
 

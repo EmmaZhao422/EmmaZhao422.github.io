@@ -154,10 +154,14 @@ def home():
     dev = ""
     for w in SITE["in_development"]:
         url = link(w["link"])
+        live = link(w.get("live", ""))
+        extra = "Repository on GitHub"
+        if live:
+            extra += f'; <a class="raised" href="{live}"{ext(live)}>preview page</a>'
         dev += f"""      <li class="entry">
         <h3><a href="{url}"{ext(url)}>{e(w['title'])}</a></h3>
         <p class="kicker">{e(w['kicker'])}</p>
-        <p class="state">{status('dev', w['status'])}<span class="check">Repository on GitHub</span></p>
+        <p class="state">{status('dev', w['status'])}<span class="check">{extra}</span></p>
       </li>
 """
     more = ""

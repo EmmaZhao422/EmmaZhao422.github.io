@@ -1,6 +1,6 @@
 # Vercel Web Interface Guidelines
 
-Source: https://github.com/vercel-labs/web-interface-guidelines (README). Licence: not stated in the text I read.
+Source: https://github.com/vercel-labs/web-interface-guidelines (README). Licence: MIT (LICENSE in the repository).
 
 A long checklist of interface details. The items applied to this site:
 
