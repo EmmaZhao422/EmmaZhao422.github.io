@@ -36,9 +36,9 @@ def ext(url):
 
 # ---------------------------------------------------------------- page shell
 
-def head(title, description, path, og_type="website"):
+def head(title, description, path, og_type="website", extra=""):
     url = BASE + path
-    return f"""<!doctype html>
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -63,7 +63,7 @@ def head(title, description, path, og_type="website"):
 <link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>try{{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}}catch(e){{}}</script>
-</head>
+{extra}</head>
 """
 
 
@@ -77,7 +77,7 @@ def header(current=""):
   <div class="wrap bar">
     <a class="wordmark" href="/" translate="no">Emma Zhao</a>
     <nav aria-label="Main"><ul>{nav}</ul></nav>
-    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
   </div>
 </header>
 <main id="main">
@@ -118,7 +118,11 @@ def section(sid, title, body, extra_class=""):
 def home():
     h = SITE["home"]
     notes = "".join(f'<li>{e(n)}</li>' for n in h["notes"])
-    out = head(SITE["site"]["title"], SITE["site"]["description"], "/")
+    person = {"@context": "https://schema.org", "@type": "Person", "name": SITE["site"]["name"], "url": BASE + "/",
+              "sameAs": [u for u in (link("github"), link("linkedin")) if u],
+              "alumniOf": {"@type": "CollegeOrUniversity", "name": SITE["education"]["school"]}}
+    ld = '<script type="application/ld+json">' + json.dumps(person) + "</script>\n"
+    out = head(SITE["site"]["title"], SITE["site"]["description"], "/", extra=ld)
     out += header()
     out += f"""<section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
@@ -144,7 +148,7 @@ def home():
         rows += f"""      <li class="entry">
         <h3><a href="/work/{w['slug']}/">{e(w['title'])}</a></h3>
         <p class="kicker">{e(w['kicker'])}</p>
-        {status(w['status_kind'], w['status'])}
+        <p class="state">{status(w['status_kind'], w['status'])}<span class="check">{e(w['check'])}</span></p>
       </li>
 """
     dev = ""
@@ -153,7 +157,7 @@ def home():
         dev += f"""      <li class="entry">
         <h3><a href="{url}"{ext(url)}>{e(w['title'])}</a></h3>
         <p class="kicker">{e(w['kicker'])}</p>
-        {status('dev', w['status'] + ', repository on GitHub')}
+        <p class="state">{status('dev', w['status'])}<span class="check">Repository on GitHub</span></p>
       </li>
 """
     more = ""
@@ -351,16 +355,21 @@ def not_found():
     return out
 
 
+def tidy(page):
+    """Drop blank and whitespace-only lines left by empty template slots."""
+    return "\n".join(line.rstrip() for line in page.splitlines() if line.strip()) + "\n"
+
+
 def main():
     works = SITE["work"]
     pages = ["/"]
-    (ROOT / "index.html").write_text(home(), encoding="utf-8")
+    (ROOT / "index.html").write_text(tidy(home()), encoding="utf-8")
     for i, w in enumerate(works):
         d = ROOT / "work" / w["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(case(w, works[i - 1], works[(i + 1) % len(works)]), encoding="utf-8")
+        (d / "index.html").write_text(tidy(case(w, works[i - 1], works[(i + 1) % len(works)])), encoding="utf-8")
         pages.append(f"/work/{w['slug']}/")
-    (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    (ROOT / "404.html").write_text(tidy(not_found()), encoding="utf-8")
     urls = "".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',

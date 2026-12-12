@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@
   <div class="wrap bar">
     <a class="wordmark" href="/" translate="no">Emma Zhao</a>
     <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
-    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
   </div>
 </header>
 <main id="main">
@@ -45,7 +45,7 @@
         <p class="lede">A commercial-analytics practice project on public CMS data, 2019 to 2024: who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated prescribing is.</p>
         <p class="actions"><a class="button" href="https://emmazhao422.github.io/glp1-writers/" rel="noopener">Open GLP-1 Writers</a> <a class="quiet" href="https://github.com/EmmaZhao422/glp1-writers" rel="noopener">Source on GitHub</a> </p>
       </div>
-      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, first release unreviewed</span></dd></div><div><dt>Scope</dt><dd>Seven GLP-1 molecules, 2019 to 2024, Medicare Part D only</dd></div><div><dt>Sources</dt><dd>Two public CMS files, read through the data.cms.gov API</dd></div><div><dt>Built with</dt><dd>Python standard library, GitHub Actions, static HTML, CSS and JavaScript</dd></div></dl>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live</span></dd></div><div><dt>Scope</dt><dd>Seven GLP-1 molecules, 2019 to 2024, Medicare Part D only</dd></div><div><dt>Sources</dt><dd>Two public CMS files, read through the data.cms.gov API</dd></div><div><dt>Built with</dt><dd>Python standard library, GitHub Actions, static HTML, CSS and JavaScript</dd></div></dl>
     </div>
   </div>
 </header>
@@ -59,14 +59,12 @@
   <div class="wrap row">
     <h2 class="label" id="problem-h">The problem</h2>
     <div class="main prose"><p>The project practises five commercial-analytics questions on one drug class, using only public data: how big the market is by molecule and brand, who writes the prescriptions, how concentrated prescribing is, where it happens, and how prescribers could be grouped for targeting.</p></div>
-
   </div>
 </section>
 <section class="band " id="built" aria-labelledby="built-h">
   <div class="wrap row">
     <h2 class="label" id="built-h">What was built</h2>
     <div class="main prose"><ul class="plain"><li>Market: claims and drug cost per year for each GLP-1 molecule and brand.</li><li>Who writes: share of prescribers and of claims by specialty, including how the nurse practitioner and physician assistant share has moved.</li><li>Concentration: how much of the class the top 1%, 5% and 10% of prescribers write.</li><li>Where: state-level share of tirzepatide and semaglutide, growth, and prescriber counts.</li><li>A targeting exercise that groups prescribers by class volume and tirzepatide share. Only aggregates are stored and shown: no prescriber names or NPIs.</li><li>A collector script pulls and aggregates the rows; a workflow reruns it on the 3rd of each month. Every sentence with a number on the page is computed from the data file.</li></ul></div>
-
   </div>
 </section>
 <section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
@@ -76,7 +74,6 @@
       <div class="col"><h3>What I did</h3><ul><li>Asked for a new commercial-analytics project after two calls with industry mentors</li><li>Own the repository</li><li>Still to do: review the first release</li></ul></div>
       <div class="col"><h3>What AI did</h3><ul><li>Proposed the topic</li><li>Found the CMS files</li><li>Wrote the collector, the workflow, the page and the README</li></ul></div>
     </div>
-
   </div>
 </section>
 <section class="band " id="evidence" aria-labelledby="evidence-h">
@@ -92,14 +89,12 @@
         </tbody>
       </table>
     </div>
-
   </div>
 </section>
 <section class="band " id="limits" aria-labelledby="limits-h">
   <div class="wrap row">
     <h2 class="label" id="limits-h">Limits and next steps</h2>
     <div class="main prose"><ul class="plain"><li>Medicare Part D only: no commercial, Medicaid or cash prescriptions.</li><li>Mostly diabetes use. Part D does not cover drugs used for weight loss, so Wegovy and Zepbound appear only for their other approved uses.</li><li>The prescriber-level file hides any prescriber and drug pair under 11 claims, so counts and concentration describe listed prescribers only.</li><li>Drug cost is before rebates.</li></ul></div>
-
   </div>
 </section>
 <nav class="band pager" aria-label="More case studies">

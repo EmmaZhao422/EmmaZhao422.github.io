@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@
   <div class="wrap bar">
     <a class="wordmark" href="/" translate="no">Emma Zhao</a>
     <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
-    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
   </div>
 </header>
 <main id="main">
@@ -52,21 +52,19 @@
 <section class="band review" aria-labelledby="review-h">
   <div class="wrap row">
     <h2 class="label" id="review-h">Review status</h2>
-    <p class="main callout">One brief of twelve has been checked claim by claim. The other eleven are not yet human-verified, and no overall accuracy figure is claimed.</p>
+    <p class="main callout">One brief of twelve has been reviewed claim by claim, partly by me and partly by AI. The other eleven are not yet human-verified, and no overall accuracy figure is claimed.</p>
   </div>
 </section>
 <section class="band " id="problem" aria-labelledby="problem-h">
   <div class="wrap row">
     <h2 class="label" id="problem-h">The problem</h2>
     <div class="main prose"><p>A registry record changes: a status flips, an enrollment number moves, a completion date slips. The change itself is public and easy to detect. The reason usually is not in the registry, so an analyst has to go and find it.</p></div>
-
   </div>
 </section>
 <section class="band " id="built" aria-labelledby="built-h">
   <div class="wrap row">
     <h2 class="label" id="built-h">What was built</h2>
     <div class="main prose"><ul class="plain"><li>A watchlist refreshed every day from the ClinicalTrials.gov API by GitHub Actions, with one saved snapshot per day.</li><li>Automated change detection: a SQL query over every registered version of each trial lists each tracked field that differs from the version before.</li><li>An agent instruction, kept under version control, that turns a detected change into a four-part brief: what happened, what sources say, what is still unclear, and the analyst view.</li><li>Every fact in a brief is linked and inferences are labeled. “Evidence insufficient” is an accepted answer.</li><li>An Atom feed of the detected changes.</li></ul></div>
-
   </div>
 </section>
 <section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
@@ -76,7 +74,6 @@
       <div class="col"><h3>What I did</h3><ul><li>Research design</li><li>Chose the cases</li><li>Fact-checking: 5 of the 8 claims in the reviewed brief</li></ul></div>
       <div class="col"><h3>What AI did</h3><ul><li>Drafted the agent instruction (v0), the watchlist candidates, the change-detection SQL and the site code</li><li>Runs the investigations: ChatGPT or Claude with web search</li><li>Checked the other 3 claims in the reviewed brief</li></ul></div>
     </div>
-
   </div>
 </section>
 <section class="band " id="evidence" aria-labelledby="evidence-h">
@@ -93,14 +90,12 @@
         </tbody>
       </table>
     </div>
-
   </div>
 </section>
 <section class="band " id="limits" aria-labelledby="limits-h">
   <div class="wrap row">
     <h2 class="label" id="limits-h">Limits and next steps</h2>
     <div class="main prose"><ul class="plain"><li>The site cannot trigger an agent run yet; runs happen offline.</li><li>Next: more human review and an improved instruction (v1).</li></ul></div>
-
   </div>
 </section>
 <nav class="band pager" aria-label="More case studies">

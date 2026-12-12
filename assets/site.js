@@ -12,7 +12,6 @@
   function render() {
     var dark = isDark();
     button.textContent = dark ? "Light mode" : "Dark mode";
-    button.setAttribute("aria-pressed", dark ? "true" : "false");
   }
   button.addEventListener("click", function () {
     var next = isDark() ? "light" : "dark";

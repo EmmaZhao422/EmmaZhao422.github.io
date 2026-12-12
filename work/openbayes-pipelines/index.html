@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@
   <div class="wrap bar">
     <a class="wordmark" href="/" translate="no">Emma Zhao</a>
     <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
-    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
   </div>
 </header>
 <main id="main">
@@ -43,7 +43,6 @@
     <div class="row">
       <div class="main">
         <p class="lede">As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.</p>
-        
       </div>
       <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-work">Internship, May to August 2026</span></dd></div><div><dt>Role</dt><dd>AI Systems &amp; Data Engineering Intern, Algorithm Team</dd></div><div><dt>Where</dt><dd>OpenBayes (Bayes Computing), Beijing</dd></div><div><dt>Built with</dt><dd>Python, PyArrow, MinerU, PaddleOCR-VL, ms-swift format, JSON and JSONL</dd></div></dl>
     </div>
@@ -59,14 +58,12 @@
   <div class="wrap row">
     <h2 class="label" id="problem-h">The problem</h2>
     <div class="main prose"><p>The input inventory held 100,475 PDFs, about 1.986 TB. A run that size will fail partway: a container restarts, a GPU is overloaded, one long document times out. The work has to resume without starting over, and someone has to be able to see what finished and how good it is.</p></div>
-
   </div>
 </section>
 <section class="band " id="built" aria-labelledby="built-h">
   <div class="wrap row">
     <h2 class="label" id="built-h">What was built</h2>
     <div class="main prose"><ul class="plain"><li>A manifest that turns scattered source files into a task ledger, split into chunks of about 1,000 documents.</li><li>Bounded concurrency so client requests and model workers do not overload the GPUs, with status kept in JSON and JSONL files, not in process memory.</li><li>Reruns that recognize finished outputs and skip them, plus a review package generated after each chunk.</li><li>A financial-report workflow: download official annual reports, submit them to OCR with retries, parse HTML tables with merged cells, and write structured JSON.</li><li>Converters that put Microsoft WebSTAR and four more GUI and web datasets into ms-swift format, using streaming extraction, PyArrow micro-batches, and validation of messages, tool schemas and image paths.</li></ul></div>
-
   </div>
 </section>
 <section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
@@ -76,7 +73,6 @@
       <div class="col"><h3>What I did</h3><ul><li>Built the resumable OCR workflow: chunking, bounded GPU concurrency, checkpoints, quality review</li><li>Compared MinerU and PaddleOCR-VL on complex tables, numeric formatting and cross-page structure</li><li>Converted and validated the datasets, and handed them over in shared storage</li></ul></div>
       <div class="col"><h3>What I don’t claim</h3><ul><li>That all 100,000+ PDFs were processed. That number is the corpus the pipeline was designed for.</li><li>Any model training or model-quality gain from the converted data</li><li>The Algorithm Team’s other systems</li></ul></div>
     </div>
-
   </div>
 </section>
 <section class="band " id="evidence" aria-labelledby="evidence-h">
@@ -95,14 +91,12 @@
         </tbody>
       </table>
     </div>
-
   </div>
 </section>
 <section class="band " id="limits" aria-labelledby="limits-h">
   <div class="wrap row">
     <h2 class="label" id="limits-h">Limits and next steps</h2>
     <div class="main prose"><ul class="plain"><li>Client-side and server-side concurrency can multiply. After a batch failed that way, I moved to conservative limits and relied on the resumable outputs to recover.</li><li>Restarting a container kept the result files but did not restart the queue or the monitor: resumable data is not the same as a supervised restart.</li></ul></div>
-
   </div>
 </section>
 <nav class="band pager" aria-label="More case studies">

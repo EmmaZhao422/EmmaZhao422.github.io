@@ -20,7 +20,7 @@
     ]
   },
 
-  "work_intro": "Five case studies. Each one states the problem, what exists today, who did what, and how far the result has been checked.",
+  "work_intro": "Five case studies. Each one states the problem, what exists today, who did what, and how far the result has been checked. The last column says where that checking stands.",
 
   "work": [
     {
@@ -29,6 +29,7 @@
       "kicker": "An agent that explains why a competitor’s clinical-trial record changed",
       "status": "Live, alpha",
       "status_kind": "live",
+      "check": {"t": "1 of 12 briefs reviewed claim by claim", "src": "GH trial-watch README Status"},
       "year": "2026",
       "summary": {"t": "Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.", "src": "GH trial-watch README intro"},
       "facts": [
@@ -36,7 +37,7 @@
         ["Sources", {"t": "ClinicalTrials.gov API and record history; public web sources for each brief", "src": "GH trial-watch README Status, Files"}],
         ["Built with", {"t": "Python standard library, SQLite, SQL, GitHub Actions, ChatGPT and Claude with web search", "src": "GH trial-watch README Files, Credits"}]
       ],
-      "review": {"t": "One brief of twelve has been checked claim by claim. The other eleven are not yet human-verified, and no overall accuracy figure is claimed.", "src": "GH trial-watch README Status"},
+      "review": {"t": "One brief of twelve has been reviewed claim by claim, partly by me and partly by AI. The other eleven are not yet human-verified, and no overall accuracy figure is claimed.", "src": "GH trial-watch README Status"},
       "problem": [
         {"t": "A registry record changes: a status flips, an enrollment number moves, a completion date slips. The change itself is public and easy to detect. The reason usually is not in the registry, so an analyst has to go and find it.", "src": "GH trial-watch README intro"}
       ],
@@ -80,6 +81,7 @@
       "kicker": "A tracker of China-origin obesity drugs licensed to partners abroad",
       "status": "Live",
       "status_kind": "live",
+      "check": {"t": "Cross-checked by AI; human review pending", "src": "GH outbound README How the data was gathered"},
       "year": "2026",
       "summary": {"t": "A small competitive-intelligence tracker for one narrow lane: obesity and metabolic drugs discovered in China and licensed to partners abroad, from 2023 onward. A portfolio project, not a commercial product.", "src": "GH outbound README intro, Who did what"},
       "facts": [
@@ -130,8 +132,9 @@
       "slug": "glp1-writers",
       "title": "GLP-1 Writers",
       "kicker": "Who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated it is",
-      "status": "Live, first release unreviewed",
+      "status": "Live",
       "status_kind": "live",
+      "check": {"t": "First release not yet reviewed by me", "src": "GH glp1-writers README Who did what"},
       "year": "2026",
       "summary": {"t": "A commercial-analytics practice project on public CMS data, 2019 to 2024: who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated prescribing is.", "src": "GH glp1-writers README intro, What it answers; WEB glp1-writers"},
       "facts": [
@@ -185,6 +188,7 @@
       "kicker": "Making large OCR and data-conversion runs recoverable, at OpenBayes",
       "status": "Internship, May to August 2026",
       "status_kind": "work",
+      "check": {"t": "Figures from handover records", "src": "E40-44"},
       "year": "2026",
       "summary": {"t": "As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.", "src": "R23-26; E238-243"},
       "facts": [
@@ -238,6 +242,7 @@
       "kicker": "A study timer with one extra box for the thoughts that interrupt you",
       "status": "Live",
       "status_kind": "live",
+      "check": {"t": "Idea mine; first code written by AI", "src": "GH sidenote README Who made what"},
       "year": "2026",
       "summary": {"t": "A study timer with one extra box. While you study, every stray thought goes into the box in one line and you keep working. When the block ends you deal with them one by one, and a summary shows where your attention went.", "src": "GH sidenote README intro"},
       "facts": [
