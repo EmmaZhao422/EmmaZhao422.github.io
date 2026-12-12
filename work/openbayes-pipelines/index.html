@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document and dataset pipelines: Making large OCR and data-conversion runs recoverable, at OpenBayes | Emma Zhao</title>
+<meta name="description" content="As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.">
+<link rel="canonical" href="https://emmazhao422.github.io/work/openbayes-pipelines/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emma Zhao">
+<meta property="og:title" content="Document and dataset pipelines: Making large OCR and data-conversion runs recoverable, at OpenBayes | Emma Zhao">
+<meta property="og:description" content="As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.">
+<meta property="og:url" content="https://emmazhao422.github.io/work/openbayes-pipelines/">
+<meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" translate="no">Emma Zhao</a>
+    <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+<header class="case-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/#work">Selected work</a></p>
+    <h1>Document and dataset pipelines</h1>
+    <p class="kicker">Making large OCR and data-conversion runs recoverable, at OpenBayes</p>
+    <div class="row">
+      <div class="main">
+        <p class="lede">As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.</p>
+        
+      </div>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-work">Internship, May to August 2026</span></dd></div><div><dt>Role</dt><dd>AI Systems &amp; Data Engineering Intern, Algorithm Team</dd></div><div><dt>Where</dt><dd>OpenBayes (Bayes Computing), Beijing</dd></div><div><dt>Built with</dt><dd>Python, PyArrow, MinerU, PaddleOCR-VL, ms-swift format, JSON and JSONL</dd></div></dl>
+    </div>
+  </div>
+</header>
+<section class="band review" aria-labelledby="review-h">
+  <div class="wrap row">
+    <h2 class="label" id="review-h">Review status</h2>
+    <p class="main callout">Figures come from my internship handover records. Each is a count or a snapshot with a stated scope, not a claim that everything finished.</p>
+  </div>
+</section>
+<section class="band " id="problem" aria-labelledby="problem-h">
+  <div class="wrap row">
+    <h2 class="label" id="problem-h">The problem</h2>
+    <div class="main prose"><p>The input inventory held 100,475 PDFs, about 1.986 TB. A run that size will fail partway: a container restarts, a GPU is overloaded, one long document times out. The work has to resume without starting over, and someone has to be able to see what finished and how good it is.</p></div>
+
+  </div>
+</section>
+<section class="band " id="built" aria-labelledby="built-h">
+  <div class="wrap row">
+    <h2 class="label" id="built-h">What was built</h2>
+    <div class="main prose"><ul class="plain"><li>A manifest that turns scattered source files into a task ledger, split into chunks of about 1,000 documents.</li><li>Bounded concurrency so client requests and model workers do not overload the GPUs, with status kept in JSON and JSONL files, not in process memory.</li><li>Reruns that recognize finished outputs and skip them, plus a review package generated after each chunk.</li><li>A financial-report workflow: download official annual reports, submit them to OCR with retries, parse HTML tables with merged cells, and write structured JSON.</li><li>Converters that put Microsoft WebSTAR and four more GUI and web datasets into ms-swift format, using streaming extraction, PyArrow micro-batches, and validation of messages, tool schemas and image paths.</li></ul></div>
+
+  </div>
+</section>
+<section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
+  <div class="wrap row">
+    <h2 class="label" id="who-did-what-h">Who did what</h2>
+    <div class="wide ledger">
+      <div class="col"><h3>What I did</h3><ul><li>Built the resumable OCR workflow: chunking, bounded GPU concurrency, checkpoints, quality review</li><li>Compared MinerU and PaddleOCR-VL on complex tables, numeric formatting and cross-page structure</li><li>Converted and validated the datasets, and handed them over in shared storage</li></ul></div>
+      <div class="col"><h3>What I don’t claim</h3><ul><li>That all 100,000+ PDFs were processed. That number is the corpus the pipeline was designed for.</li><li>Any model training or model-quality gain from the converted data</li><li>The Algorithm Team’s other systems</li></ul></div>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap row">
+    <h2 class="label" id="evidence-h">Evidence</h2>
+    <div class="wide">
+      <table class="evidence">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
+        <tbody>
+<tr><th scope="row">100,475 PDFs</th><td>Corpus the OCR pipeline was designed for, about 1.986 TB</td><td>Inventory size, not completed processing volume.</td></tr>
+<tr><th scope="row">14,273 of 15,000</th><td>Documents successful in a recorded 15-chunk snapshot (95.15%)</td><td>One snapshot, not a final project-wide rate.</td></tr>
+<tr><th scope="row">About 19.6%</th><td>Throughput gain from four parallel clients on a 240-page test (64.1 s down to 53.6 s)</td><td>One controlled experiment on one RTX 4090 with MinerU 3.4.0. Not a general speed-up.</td></tr>
+<tr><th scope="row">12,053 tables</th><td>Structured tables extracted from annual reports for 34 companies; 2,918 classified as complex</td><td>A table count. Not every table was manually verified.</td></tr>
+<tr><th scope="row">12,403 trajectories</th><td>Microsoft WebSTAR converted to ms-swift Agent format, with 267,021 screenshots</td><td>Data conversion and handoff. No training result is claimed.</td></tr>
+<tr><th scope="row">763,452 samples</th><td>GUI and web samples standardized from four more datasets</td><td>The archived audit recorded zero schema, role, parsing or missing-image errors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="limits" aria-labelledby="limits-h">
+  <div class="wrap row">
+    <h2 class="label" id="limits-h">Limits and next steps</h2>
+    <div class="main prose"><ul class="plain"><li>Client-side and server-side concurrency can multiply. After a batch failed that way, I moved to conservative limits and relied on the resumable outputs to recover.</li><li>Restarting a container kept the result files but did not restart the queue or the monitor: resumable data is not the same as a supervised restart.</li></ul></div>
+
+  </div>
+</section>
+<nav class="band pager" aria-label="More case studies">
+  <div class="wrap row">
+    <p class="label">Keep reading</p>
+    <div class="wide pair">
+      <a href="/work/glp1-writers/"><span>Previous</span><strong>GLP-1 Writers</strong></a>
+      <a href="/work/sidenote/"><span>Next</span><strong>Sidenote</strong></a>
+    </div>
+  </div>
+</nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Designed and built by Claude (AI) at Emma’s direction, December 2026. Each project page says who did what.</p>
+    <p><a href="mailto:zz409@duke.edu">zz409@duke.edu</a> <span class="sep" aria-hidden="true">/</span> <a href="https://github.com/EmmaZhao422" rel="noopener">GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

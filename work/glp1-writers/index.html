@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLP-1 Writers: Who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated it is | Emma Zhao</title>
+<meta name="description" content="A commercial-analytics practice project on public CMS data, 2019 to 2024: who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated prescribing is.">
+<link rel="canonical" href="https://emmazhao422.github.io/work/glp1-writers/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emma Zhao">
+<meta property="og:title" content="GLP-1 Writers: Who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated it is | Emma Zhao">
+<meta property="og:description" content="A commercial-analytics practice project on public CMS data, 2019 to 2024: who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated prescribing is.">
+<meta property="og:url" content="https://emmazhao422.github.io/work/glp1-writers/">
+<meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" translate="no">Emma Zhao</a>
+    <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+<header class="case-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/#work">Selected work</a></p>
+    <h1>GLP-1 Writers</h1>
+    <p class="kicker">Who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated it is</p>
+    <div class="row">
+      <div class="main">
+        <p class="lede">A commercial-analytics practice project on public CMS data, 2019 to 2024: who prescribes GLP-1 drugs in Medicare Part D, where, and how concentrated prescribing is.</p>
+        <p class="actions"><a class="button" href="https://emmazhao422.github.io/glp1-writers/" rel="noopener">Open GLP-1 Writers</a> <a class="quiet" href="https://github.com/EmmaZhao422/glp1-writers" rel="noopener">Source on GitHub</a> </p>
+      </div>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, first release unreviewed</span></dd></div><div><dt>Scope</dt><dd>Seven GLP-1 molecules, 2019 to 2024, Medicare Part D only</dd></div><div><dt>Sources</dt><dd>Two public CMS files, read through the data.cms.gov API</dd></div><div><dt>Built with</dt><dd>Python standard library, GitHub Actions, static HTML, CSS and JavaScript</dd></div></dl>
+    </div>
+  </div>
+</header>
+<section class="band review" aria-labelledby="review-h">
+  <div class="wrap row">
+    <h2 class="label" id="review-h">Review status</h2>
+    <p class="main callout">I have not yet reviewed this first release, and its numbers have not been checked by a person against the CMS website. I am not quoting any of its findings here until I have.</p>
+  </div>
+</section>
+<section class="band " id="problem" aria-labelledby="problem-h">
+  <div class="wrap row">
+    <h2 class="label" id="problem-h">The problem</h2>
+    <div class="main prose"><p>The project practises five commercial-analytics questions on one drug class, using only public data: how big the market is by molecule and brand, who writes the prescriptions, how concentrated prescribing is, where it happens, and how prescribers could be grouped for targeting.</p></div>
+
+  </div>
+</section>
+<section class="band " id="built" aria-labelledby="built-h">
+  <div class="wrap row">
+    <h2 class="label" id="built-h">What was built</h2>
+    <div class="main prose"><ul class="plain"><li>Market: claims and drug cost per year for each GLP-1 molecule and brand.</li><li>Who writes: share of prescribers and of claims by specialty, including how the nurse practitioner and physician assistant share has moved.</li><li>Concentration: how much of the class the top 1%, 5% and 10% of prescribers write.</li><li>Where: state-level share of tirzepatide and semaglutide, growth, and prescriber counts.</li><li>A targeting exercise that groups prescribers by class volume and tirzepatide share. Only aggregates are stored and shown: no prescriber names or NPIs.</li><li>A collector script pulls and aggregates the rows; a workflow reruns it on the 3rd of each month. Every sentence with a number on the page is computed from the data file.</li></ul></div>
+
+  </div>
+</section>
+<section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
+  <div class="wrap row">
+    <h2 class="label" id="who-did-what-h">Who did what</h2>
+    <div class="wide ledger">
+      <div class="col"><h3>What I did</h3><ul><li>Asked for a new commercial-analytics project after two calls with industry mentors</li><li>Own the repository</li><li>Still to do: review the first release</li></ul></div>
+      <div class="col"><h3>What AI did</h3><ul><li>Proposed the topic</li><li>Found the CMS files</li><li>Wrote the collector, the workflow, the page and the README</li></ul></div>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap row">
+    <h2 class="label" id="evidence-h">Evidence</h2>
+    <div class="wide">
+      <table class="evidence">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
+        <tbody>
+<tr><th scope="row">2</th><td>Public CMS files behind the page</td><td>Prescribers by Geography and Drug; Prescribers by Provider and Drug.</td></tr>
+<tr><th scope="row">7</th><td>Molecules included</td><td>Semaglutide, tirzepatide, dulaglutide, liraglutide, exenatide, lixisenatide, albiglutide. Fixed-ratio insulin combinations are left out.</td></tr>
+<tr><th scope="row">About 300</th><td>API calls per collection run</td><td>A full run takes several minutes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="limits" aria-labelledby="limits-h">
+  <div class="wrap row">
+    <h2 class="label" id="limits-h">Limits and next steps</h2>
+    <div class="main prose"><ul class="plain"><li>Medicare Part D only: no commercial, Medicaid or cash prescriptions.</li><li>Mostly diabetes use. Part D does not cover drugs used for weight loss, so Wegovy and Zepbound appear only for their other approved uses.</li><li>The prescriber-level file hides any prescriber and drug pair under 11 claims, so counts and concentration describe listed prescribers only.</li><li>Drug cost is before rebates.</li></ul></div>
+
+  </div>
+</section>
+<nav class="band pager" aria-label="More case studies">
+  <div class="wrap row">
+    <p class="label">Keep reading</p>
+    <div class="wide pair">
+      <a href="/work/outbound/"><span>Previous</span><strong>Outbound</strong></a>
+      <a href="/work/openbayes-pipelines/"><span>Next</span><strong>Document and dataset pipelines</strong></a>
+    </div>
+  </div>
+</nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Designed and built by Claude (AI) at Emma’s direction, December 2026. Each project page says who did what.</p>
+    <p><a href="mailto:zz409@duke.edu">zz409@duke.edu</a> <span class="sep" aria-hidden="true">/</span> <a href="https://github.com/EmmaZhao422" rel="noopener">GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

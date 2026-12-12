@@ -1,0 +1,24 @@
+{
+  "_readme": "Every outbound URL on the site lives here. Change a link once and run `python3 build.py`. Leave a value empty (\"\") to hide that link.",
+
+  "site_url": "https://emmazhao422.github.io",
+  "email": "zz409@duke.edu",
+  "github": "https://github.com/EmmaZhao422",
+  "linkedin": "",
+  "resume_pdf": "/Emma_Zhao_Resume.pdf",
+
+  "trial_watch_live": "https://emmazhao422.github.io/trial-watch/",
+  "trial_watch_repo": "https://github.com/EmmaZhao422/trial-watch",
+  "outbound_live": "https://emmazhao422.github.io/outbound/",
+  "outbound_repo": "https://github.com/EmmaZhao422/outbound",
+  "glp1_writers_live": "https://emmazhao422.github.io/glp1-writers/",
+  "glp1_writers_repo": "https://github.com/EmmaZhao422/glp1-writers",
+  "sidenote_live": "https://emmazhao422.github.io/sidenote/",
+  "sidenote_repo": "https://github.com/EmmaZhao422/sidenote",
+  "earth_diary_live": "https://emmazhao422.github.io/earth-diary/",
+  "earth_diary_repo": "https://github.com/EmmaZhao422/earth-diary",
+  "micromove_repo": "https://github.com/EmmaZhao422/micromove",
+
+  "pharma_event_radar": "https://github.com/EmmaZhao422/pharma-event-radar",
+  "pharma_talent_atlas": "https://github.com/EmmaZhao422/pharma-talent-atlas"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial Watch: An agent that explains why a competitor’s clinical-trial record changed | Emma Zhao</title>
+<meta name="description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.">
+<link rel="canonical" href="https://emmazhao422.github.io/work/trial-watch/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emma Zhao">
+<meta property="og:title" content="Trial Watch: An agent that explains why a competitor’s clinical-trial record changed | Emma Zhao">
+<meta property="og:description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.">
+<meta property="og:url" content="https://emmazhao422.github.io/work/trial-watch/">
+<meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" translate="no">Emma Zhao</a>
+    <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    <button class="theme" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+<header class="case-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/#work">Selected work</a></p>
+    <h1>Trial Watch</h1>
+    <p class="kicker">An agent that explains why a competitor’s clinical-trial record changed</p>
+    <div class="row">
+      <div class="main">
+        <p class="lede">Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.</p>
+        <p class="actions"><a class="button" href="https://emmazhao422.github.io/trial-watch/" rel="noopener">Open Trial Watch</a> <a class="quiet" href="https://github.com/EmmaZhao422/trial-watch" rel="noopener">Source on GitHub</a> </p>
+      </div>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, alpha</span></dd></div><div><dt>Scope</dt><dd>13 obesity and related trials from Lilly, Novo Nordisk, Amgen, AstraZeneca, Pfizer, Verdiva Bio and Aardvark</dd></div><div><dt>Sources</dt><dd>ClinicalTrials.gov API and record history; public web sources for each brief</dd></div><div><dt>Built with</dt><dd>Python standard library, SQLite, SQL, GitHub Actions, ChatGPT and Claude with web search</dd></div></dl>
+    </div>
+  </div>
+</header>
+<section class="band review" aria-labelledby="review-h">
+  <div class="wrap row">
+    <h2 class="label" id="review-h">Review status</h2>
+    <p class="main callout">One brief of twelve has been checked claim by claim. The other eleven are not yet human-verified, and no overall accuracy figure is claimed.</p>
+  </div>
+</section>
+<section class="band " id="problem" aria-labelledby="problem-h">
+  <div class="wrap row">
+    <h2 class="label" id="problem-h">The problem</h2>
+    <div class="main prose"><p>A registry record changes: a status flips, an enrollment number moves, a completion date slips. The change itself is public and easy to detect. The reason usually is not in the registry, so an analyst has to go and find it.</p></div>
+
+  </div>
+</section>
+<section class="band " id="built" aria-labelledby="built-h">
+  <div class="wrap row">
+    <h2 class="label" id="built-h">What was built</h2>
+    <div class="main prose"><ul class="plain"><li>A watchlist refreshed every day from the ClinicalTrials.gov API by GitHub Actions, with one saved snapshot per day.</li><li>Automated change detection: a SQL query over every registered version of each trial lists each tracked field that differs from the version before.</li><li>An agent instruction, kept under version control, that turns a detected change into a four-part brief: what happened, what sources say, what is still unclear, and the analyst view.</li><li>Every fact in a brief is linked and inferences are labeled. “Evidence insufficient” is an accepted answer.</li><li>An Atom feed of the detected changes.</li></ul></div>
+
+  </div>
+</section>
+<section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
+  <div class="wrap row">
+    <h2 class="label" id="who-did-what-h">Who did what</h2>
+    <div class="wide ledger">
+      <div class="col"><h3>What I did</h3><ul><li>Research design</li><li>Chose the cases</li><li>Fact-checking: 5 of the 8 claims in the reviewed brief</li></ul></div>
+      <div class="col"><h3>What AI did</h3><ul><li>Drafted the agent instruction (v0), the watchlist candidates, the change-detection SQL and the site code</li><li>Runs the investigations: ChatGPT or Claude with web search</li><li>Checked the other 3 claims in the reviewed brief</li></ul></div>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap row">
+    <h2 class="label" id="evidence-h">Evidence</h2>
+    <div class="wide">
+      <table class="evidence">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
+        <tbody>
+<tr><th scope="row">12</th><td>Briefs written under instruction v0</td><td>3 runs with ChatGPT on two development cases; Claude on the rest.</td></tr>
+<tr><th scope="row">7 of 12</th><td>Briefs that found a public explanation</td><td>Not a success rate. Six of the changes were chosen because their kind is usually explained in public.</td></tr>
+<tr><th scope="row">5 of 12</th><td>Briefs that reported “Evidence insufficient”</td><td>An accepted outcome, not a failure.</td></tr>
+<tr><th scope="row">8 of 8</th><td>Claims matching their sources in the one reviewed brief</td><td>Brief #2, run 1 only. 5 checked by me, 3 by AI.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<section class="band " id="limits" aria-labelledby="limits-h">
+  <div class="wrap row">
+    <h2 class="label" id="limits-h">Limits and next steps</h2>
+    <div class="main prose"><ul class="plain"><li>The site cannot trigger an agent run yet; runs happen offline.</li><li>Next: more human review and an improved instruction (v1).</li></ul></div>
+
+  </div>
+</section>
+<nav class="band pager" aria-label="More case studies">
+  <div class="wrap row">
+    <p class="label">Keep reading</p>
+    <div class="wide pair">
+      <a href="/work/sidenote/"><span>Previous</span><strong>Sidenote</strong></a>
+      <a href="/work/outbound/"><span>Next</span><strong>Outbound</strong></a>
+    </div>
+  </div>
+</nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Designed and built by Claude (AI) at Emma’s direction, December 2026. Each project page says who did what.</p>
+    <p><a href="mailto:zz409@duke.edu">zz409@duke.edu</a> <span class="sep" aria-hidden="true">/</span> <a href="https://github.com/EmmaZhao422" rel="noopener">GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
