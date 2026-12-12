@@ -45,6 +45,7 @@ def head(title, description, path, og_type="website", extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
+<meta name="robots" content="noindex, nofollow">  <!-- REVIEW GATE: remove this line (and fix robots.txt) once Emma has approved the copy -->
 <link rel="canonical" href="{url}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
