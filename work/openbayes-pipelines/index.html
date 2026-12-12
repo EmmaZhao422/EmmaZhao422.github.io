@@ -57,7 +57,7 @@
 <section class="band " id="problem" aria-labelledby="problem-h">
   <div class="wrap row">
     <h2 class="label" id="problem-h">The problem</h2>
-    <div class="main prose"><p>The input inventory held 100,475 PDFs, about 1.986 TB. A run that size will fail partway: a container restarts, a GPU is overloaded, one long document times out. The work has to resume without starting over, and someone has to be able to see what finished and how good it is.</p></div>
+    <div class="main prose"><p>The input inventory held 100,475 PDFs, about 1.986 TB. A run that size will fail partway: a container restarts, a GPU is overloaded, one long document times out. The work has to resume without starting over, and someone has to be able to see what finished and how good it is.</p></div>
   </div>
 </section>
 <section class="band " id="built" aria-labelledby="built-h">
@@ -82,9 +82,9 @@
       <table class="evidence">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
         <tbody>
-<tr><th scope="row">100,475 PDFs</th><td>Corpus the OCR pipeline was designed for, about 1.986 TB</td><td>Inventory size, not completed processing volume.</td></tr>
+<tr><th scope="row">100,475 PDFs</th><td>Corpus the OCR pipeline was designed for, about 1.986 TB</td><td>Inventory size, not completed processing volume.</td></tr>
 <tr><th scope="row">14,273 of 15,000</th><td>Documents successful in a recorded 15-chunk snapshot (95.15%)</td><td>One snapshot, not a final project-wide rate.</td></tr>
-<tr><th scope="row">About 19.6%</th><td>Throughput gain from four parallel clients on a 240-page test (64.1 s down to 53.6 s)</td><td>One controlled experiment on one RTX 4090 with MinerU 3.4.0. Not a general speed-up.</td></tr>
+<tr><th scope="row">About 19.6%</th><td>Throughput gain from four parallel clients on a 240-page test (64.1 s down to 53.6 s)</td><td>One controlled experiment on one RTX 4090 with MinerU 3.4.0. Not a general speed-up.</td></tr>
 <tr><th scope="row">12,053 tables</th><td>Structured tables extracted from annual reports for 34 companies; 2,918 classified as complex</td><td>A table count. Not every table was manually verified.</td></tr>
 <tr><th scope="row">12,403 trajectories</th><td>Microsoft WebSTAR converted to ms-swift Agent format, with 267,021 screenshots</td><td>Data conversion and handoff. No training result is claimed.</td></tr>
 <tr><th scope="row">763,452 samples</th><td>GUI and web samples standardized from four more datasets</td><td>The archived audit recorded zero schema, role, parsing or missing-image errors.</td></tr>

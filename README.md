@@ -1,0 +1,92 @@
+# emmazhao422.github.io
+
+Emma Zhao's portfolio site. Plain HTML and CSS, one small script for the dark-mode switch, no framework, no tracking, no third-party requests.
+
+Built by Claude (AI) at Emma's direction on 2026-12-12. Emma has not yet reviewed the wording. See "What Emma must verify" below before publishing.
+
+## Structure
+
+```
+content/site.json      every word on the site, with a source for each fact
+content/links.json     every outbound URL (projects, GitHub, email, resume)
+build.py               turns the two files above into the pages (Python 3, standard library only)
+assets/site.css        all styling; colours and fonts are variables at the top
+assets/site.js         the dark-mode switch
+assets/fonts/          Archivo and STIX Two Text (SIL Open Font License, licence files included)
+assets/og.png          link-preview image
+favicon.svg            EZ monogram
+
+index.html             generated: home page
+work/<name>/index.html generated: five case studies
+404.html               generated: not-found page
+sitemap.xml robots.txt generated
+
+tools/check.py         link, heading, contrast and banned-word checks
+tools/claims.py        prints the table of every statement and its source
+tools/shoot.py         screenshots (needs Playwright and Chrome)
+tools/og.py            regenerates assets/og.png from the headline
+design-notes/          design decisions, reference notes, screenshots
+```
+
+The generated pages are committed, so GitHub Pages serves the repository as it is. `.nojekyll` tells Pages not to process it.
+
+## Edit the content
+
+1. Change the words in `content/site.json`, or a URL in `content/links.json`.
+2. Run:
+
+   ```bash
+   python3 build.py
+   python3 tools/check.py
+   ```
+
+3. Preview at http://localhost:8000 with `python3 -m http.server 8000` (run it from this folder; the pages use root-relative paths, so opening the files directly will not load the styles).
+4. Commit the changed content file and the regenerated pages together.
+
+Do not edit `index.html`, `404.html` or anything under `work/` by hand. The next build overwrites them.
+
+Notes on `site.json`:
+
+- An item is either plain text or `{"t": "the text", "src": "where the fact comes from"}`. `src` is never shown on the site. Keep it up to date; it is how a claim gets traced.
+- To add a case study, copy one object in the `work` list, give it a new `slug`, and rebuild. The page, the index row, the sitemap entry and the previous/next links follow.
+- The two projects in development are in `in_development`; their links are `pharma_event_radar` and `pharma_talent_atlas` in `links.json`. When one goes live, change its link there, or move it into `work` with a full case study.
+- Leave a link empty (`""`) in `links.json` to hide it. LinkedIn is empty for now (see below).
+
+## Deploy to GitHub Pages
+
+1. Create a public repository named exactly `EmmaZhao422.github.io`.
+2. Push this folder to its `main` branch:
+
+   ```bash
+   git remote add origin https://github.com/EmmaZhao422/EmmaZhao422.github.io.git
+   git push -u origin main
+   ```
+
+3. In the repository: Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`.
+4. Wait a minute, then open https://emmazhao422.github.io/.
+
+The existing project sites (`/trial-watch/`, `/outbound/`, `/glp1-writers/`, `/sidenote/`, `/earth-diary/`) are served from their own repositories and keep working. Do not create folders with those names in this repository; a folder here would take over that address.
+
+Everything in the repository is public once deployed, including `content/site.json` (with its source notes) and `design-notes/`.
+
+## What Emma must do before publishing
+
+- **Add the resume.** Put the PDF at the top level as `Emma_Zhao_Resume.pdf`. Until then the "Download resume (PDF)" link leads to the 404 page. Check that the PDF itself has no phone number if she does not want one public.
+- **Confirm the LinkedIn address.** Her records contain two different profile addresses, so the link is switched off. Put the correct URL in `links.json` under `linkedin` and rebuild.
+- **Read every claim.** `python3 tools/claims.py` prints each statement on the site next to its source. Facts about work experience come from the base resume, the evidence library and the LinkedIn backup. Facts about the live projects come from each project's README on GitHub as it stood on 2026-12-12; if a README changes, the site should too.
+- **Rewrite "How I work with AI" in her own words.** It is assembled from documented practice, but it speaks in the first person.
+- **Decide about GLP-1 Writers.** Its page says, truthfully, that she has not yet reviewed the first release. Either review the project and update the page, or accept that wording.
+- **Check what may be public** from the OpenBayes internship (corpus sizes, the snapshot success rate, the benchmark).
+- **Add a who-did-what note for Earth Diary** if AI wrote part of it; its README does not say.
+
+## Rules the content follows
+
+- School is written only as "Duke University". No GPA, no phone number, no street address.
+- Numbers keep their unit and scope (a corpus size is not a completed count; a snapshot is not a final rate).
+- Where AI did the work, the page says so.
+
+`tools/check.py` fails the build check if a GPA, the phone number, the other campus name or a LinkedIn link appears in the pages. Remove the LinkedIn line from its banned list when the address is confirmed.
+
+## Design
+
+The direction, palette, typefaces and the three review rounds are recorded in `design-notes/DECISIONS.md`. Screenshots are in `design-notes/screens/`.

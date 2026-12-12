@@ -132,7 +132,7 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
   max-width: 17.5em;
   text-wrap: balance;
 }
-.hero-row, .case-head .row { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.hero-row, .case-head .row, .lost .row { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .lede { font-size: 1.22em; line-height: 1.5; }
 .seeking { margin-top: 2.25rem; padding: 1.6rem 1.75rem 1.75rem; background: var(--ink); color: var(--paper); }
 .seeking .button { background: var(--paper); color: var(--ink); }
