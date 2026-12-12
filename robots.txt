@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://emmazhao422.github.io/sitemap.xml
+Disallow: /

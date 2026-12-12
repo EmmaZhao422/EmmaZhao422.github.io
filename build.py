@@ -379,7 +379,9 @@ def main():
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    # REVIEW GATE: not indexed until Emma approves the copy. To open: change "Disallow: /" to "Allow: /" here
+    # and remove the noindex meta tag near the top of this file, then run build.py again.
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /\n", encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Built {len(pages)} pages + 404, sitemap.xml, robots.txt")
 
