@@ -1,0 +1,348 @@
+{
+ "_readme": "Result of the verification of 2026-12-14 (US Eastern). Done by an AI agent (Claude), not by Emma. Keys of `items` are the sentences exactly as tools/review_list.py lists them. status: supported = evidence found for the sentence as it stood; rewritten = the old sentence said more than the evidence shows (or less), `old` holds it; new = sentence added on 2026-12-14, written by AI, with a source. `cut` lists sentences removed. Evidence that is not public (resume source files, evidence library, LinkedIn backup, Notion) is named but not quoted.",
+ "date": "2026-12-14",
+ "checked_by": "AI agent (Claude); not reviewed by Emma",
+ "items": {
+  "I put AI to work on pharma and market questions, and say how far each result has been checked.": {
+   "status": "rewritten",
+   "evidence": "“then check what it claims”说得太满。能读到的证据里，你亲手核对过的只有 Trial Watch 一篇简报的 5 条说法；Outbound 的交易、Radar 和 Atlas 的标注、GLP-1 Writers 的首版都还没核过。新句说的是确实成立的事：每个结果核到哪一步都写明。依据：trial-watch README Status；outbound README Who did what；两个仓库的 docs/human_eval/report.md（No human labels yet）；Notion 项目日志（私有）里你定的规则“AI 做的和人做的要分清”。链接预览图 assets/og.png 已按新句重新生成。",
+   "old": "I put AI to work on pharma and market questions, then check what it claims."
+  },
+  "I’m Emma Zhao, a Duke University undergraduate studying applied mathematics, computational science and computer science.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Education 一栏；专业名称与简历一致。"
+  },
+  "I have interned in Beijing and Shanghai on AI data pipelines, healthcare investment data and pharma media monitoring.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes（北京）、Insight Capital（上海）、Newrank（上海）三段实习。"
+  },
+  "Looking for Summer 2027 internships — AI deployment and AI product first. Also data analytics, pharma commercial and competitive intelligence, and consulting.": {
+   "status": "supported",
+   "evidence": "Notion 项目日志（私有）：交接中心页 2026-12-14 写的方向顺序（AI deployment / AI product 第一，然后 data analytics、药企商业与竞争情报、咨询）；知识库页 2026-11-10 的决定。"
+  },
+  "Mandarin is my native language; my English is at professional working level.": {
+   "status": "rewritten",
+   "evidence": "“I work in English”没有证据：三段实习都在中国。LinkedIn 备份（私有）写的是 English: Professional working proficiency，新句照这个写。",
+   "old": "Mandarin is my native language; I work in English."
+  },
+  "Each project case study has a ledger of what I did and what AI did.": {
+   "status": "rewritten",
+   "evidence": "小处不准：OpenBayes 那一页的分工表是“我做了什么 / 我不声称什么”，没有 AI 一栏。改成“each project case study”。",
+   "old": "Each case study has a ledger of what I did and what the AI did."
+  },
+  "Emma Zhao is a Duke University undergraduate who puts AI to work on pharma and market questions and says how far each result has been checked. Looking for Summer 2027 internships.": {
+   "status": "rewritten",
+   "evidence": "和标题同一个问题（“checks what it claims”说得太满），改法相同。这句是搜索结果和链接预览里的简介。",
+   "old": "Emma Zhao is a Duke University undergraduate who puts AI to work on pharma and market questions and checks what it claims. Looking for Summer 2027 internships."
+  },
+  "GLP-1 Writers: First release not yet reviewed by me": {
+   "status": "supported",
+   "evidence": "glp1-writers README Who did what（She has not yet reviewed this first release）；Notion 项目日志（私有） GLP-1 Writers 页 2026-12-14 仍写“还没审过”。"
+  },
+  "Sidenote: Idea mine; first code written by AI": {
+   "status": "supported",
+   "evidence": "sidenote README Who made what；Notion 项目日志（私有） Sidenote 页：想法是你 2026-11-21 02:43 提的，代码是 AI 当晚写的。"
+  },
+  "A small cartoon 3D office that shows my AI agents.": {
+   "status": "supported",
+   "evidence": "agent-office README 开头；Notion 项目日志（私有） 2026-12-12 夜班记录 04:23：你要求做一个多 agent 的 3D 小人网站。这一条后面的状态句已按 12/14 的 README 更新（没有任何排班在跑、12/12 的 7 班是手动启动、agent 定义不绑定某一家 AI）。"
+  },
+  "The site and the agent definitions were written by AI at my request.": {
+   "status": "new",
+   "evidence": "新加的一句，为了分清谁做的。依据：agent-office README；Notion 项目日志（私有） 2026-12-12 夜班记录（网站和 agent 定义都是 AI 做的，你 04:23 提的要求）。"
+  },
+  "I designed prompt templates and structured inputs and assisted backend development in Node.js, TypeScript and PostgreSQL.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：FSHD OpenRD 一条；LinkedIn 备份（私有）同。提醒：Notion 项目日志（私有）的经历档案把这段记为辅助角色；网站这句的措辞（designed … assisted）没有超出简历。"
+  },
+  "Most of the code in my recent projects was written by AI models, and in several of them the research and the first checks were AI work too.": {
+   "status": "rewritten",
+   "evidence": "原句把 AI 的份量说小了。Outbound、GLP-1 Writers、Radar、Atlas 不只是代码，调研和第一轮核对也是 AI 做的（各仓库 README 的 Who did what）。新句照实写。",
+   "old": "Much of the code in my recent projects was written by AI models."
+  },
+  "I treat that as a fact to state, not one to hide.": {
+   "status": "supported",
+   "evidence": "这是你定的规则本身：Notion 项目日志（私有）交接中心页“分清谁做的”“作品项目里哪些是 AI 做的要老实讲”。"
+  },
+  "What I bring is direction: which project gets built, which sources are acceptable, and when to stop.": {
+   "status": "rewritten",
+   "evidence": "“the scope, the rules for what counts as a source, and the checking”不成立：Outbound 的范围和来源规则是 AI 定的（outbound README 2026-12-14 已改），核对也基本是 AI 做的。有记录的是你的决定：做哪个项目、哪些来源可以用（12/14 定 Radar 的试验数据只用允许抓取的来源）、什么时候停（Trial Watch 收口和停更）。依据：Notion 项目日志（私有）各项目页的决定记录；pharma-event-radar docs/trial_sources.md。",
+   "old": "What I bring is the question, the scope, the rules for what counts as a source, and the checking."
+  },
+  "The checking I have done by hand so far is small, and each page says how small.": {
+   "status": "new",
+   "evidence": "新加的一句，照实交代亲手核对的量很小。依据同第 1 条。"
+  },
+  "I decide what gets built and when it stops. I chose the therapeutic area for Trial Watch, closed the project after two industry mentors said it had gone far enough, and decided on 14 December 2026 to pause its daily refresh. I commissioned Pharma Event Radar and Pharma Talent Atlas from a mentor’s topic brief, and decided that Radar’s trial data must come from sources that permit automated access.": {
+   "status": "rewritten",
+   "evidence": "Outbound 的窄赛道和来源规则是 AI 定的；Trial Watch 的候选试验是 AI 找的。改成有记录的决定：Notion 项目日志（私有） Trial Watch 日志 2026-10-18 23:19（你定了肥胖症 / 减重药）、2026-11-28（同意收口）、2026-12-14 22:40（停每日更新）；Radar / Atlas 页 2026-12-12 04:15（你交代做导师给的两个题目）；pharma-event-radar docs/trial_sources.md（Decision, Emma Zhao, 2026-12-14 22:10 ET）。",
+   "old": "I set the question and the scope. For Outbound that meant one narrow lane and written sourcing rules. For Trial Watch it meant the research design and choosing the cases."
+  },
+  "“Evidence insufficient” is an accepted answer. A Trial Watch brief may say that nothing public explains a change. Five of the first twelve did.": {
+   "status": "supported",
+   "evidence": "trial-watch README Status：12 篇里 5 篇 Evidence insufficient。"
+  },
+  "A null result is reported as a null result. Pharma Event Radar’s first event study on real share prices was designed before any price was fetched and run by AI on 14 December 2026. It found no statistically significant reaction for any event type, and the page says exactly that.": {
+   "status": "new",
+   "evidence": "新加的一条，把“没有显著结果”原样写出来。依据：pharma-event-radar docs/eventstudy_results.md（The short version 第 1 条）、docs/eventstudy_preregistration.md。事件研究是 AI 跑的，没有人复核。"
+  },
+  "Unchecked work is labeled as unchecked. One Trial Watch brief has been reviewed claim by claim; the others say they have not. I have not yet reviewed the first release of GLP-1 Writers or any of the Outbound deals, and I have not yet labeled a single item for Pharma Event Radar or Pharma Talent Atlas. Each page here says so.": {
+   "status": "supported",
+   "evidence": "原句的两处有依据（trial-watch README Status；glp1-writers README）。12/14 在后面补了同样属实的三件：Outbound 的交易你还没审（outbound README）；Radar、Atlas 的标注页一条都没标（两个仓库的 docs/human_eval/report.md）。"
+  },
+  "Numbers keep their units and their scope. A corpus size is not a completed-processing count. Agreement between two OCR tools is not accuracy. A snapshot is not a final rate.": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 27–30、466–470 行：语料规模不是处理完成量；两种 OCR 工具的相似度不是准确率。"
+  },
+  "I compare tools on the same task before trusting one. At Insight Capital I ran the same research prompts through ChatGPT, Kimi, Doubao, Yuanbao, DeepSeek and Gemini and compared sources, structure, depth and task fit.": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 758–763 行；Notion 项目日志（私有）经历档案的博行资本一节：同一批研究问题对比了这 6 个工具。"
+  },
+  "Credits say who did what. The Trial Watch, Outbound, GLP-1 Writers and Sidenote repositories each have a section for it, and so does every case study on this site.": {
+   "status": "supported",
+   "evidence": "四个仓库的 README 都有这一节（trial-watch Credits；outbound、glp1-writers Who did what；sidenote Who made what）。"
+  },
+  "Email is the fastest way to reach me about Summer 2027 internships.": {
+   "status": "supported",
+   "evidence": "求职意向同第 4 条；邮箱是简历抬头上的。"
+  },
+  "OpenBayes (Bayes Computing): Built a resumable Python OCR workflow for a corpus of 100,000+ PDFs (about 1.99 TB), with task chunking, bounded GPU concurrency, checkpoints and quality review.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 一段，数字与简历逐条一致。"
+  },
+  "OpenBayes (Bayes Computing): Extracted 12,053 structured tables from annual reports for 34 companies, and compared MinerU and PaddleOCR-VL on complex tables, numeric formatting and cross-page structure.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 一段，数字与简历逐条一致。"
+  },
+  "OpenBayes (Bayes Computing): Converted Microsoft WebSTAR into ms-swift Agent format: 12,403 trajectories and 267,021 screenshots.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 一段，数字与简历逐条一致。"
+  },
+  "OpenBayes (Bayes Computing): Standardized 763,452 GUI and web samples from four more datasets.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 一段，数字与简历逐条一致。"
+  },
+  "OpenBayes (Bayes Computing): Reproduced and debugged AI model demos, packaging bilingual notebooks, Gradio and FastAPI interfaces, and pinned dependencies.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 一段，数字与简历逐条一致。"
+  },
+  "Insight Capital: Organized healthcare financing data and used Python taxonomy rules to classify company descriptions, keeping the matched keywords as evidence for review.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Insight Capital 第一条。"
+  },
+  "Insight Capital: Researched innovative drugs and medical devices and structured project information into research notes.": {
+   "status": "supported",
+   "evidence": "LinkedIn 备份（私有）第 109 行。简历上没有这一条。"
+  },
+  "Insight Capital: Compared AI tools on investment-research scenarios and documented approaches to source checking, information extraction and structured summaries.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Insight Capital 第二条。"
+  },
+  "Shanghai Newrank Info & Tech: Cleaned, classified and analyzed 8,000+ online media mentions per week for a global pharmaceutical client, supporting daily monitoring and weekly trend reports.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Newrank 第一条。"
+  },
+  "Shanghai Newrank Info & Tech: Adapted an existing Python workflow for duplicate checks, keyword tagging and TF-IDF similarity grouping, so related coverage is reported together.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Newrank 第二条；证据库 evidence_library.md（私有）第 841–845 行（你 2026-10-08 确认：是改进已有流程，不是从零写）。"
+  },
+  "Shanghai Newrank Info & Tech: Contributed to a data-labeling and public-opinion grading framework for ambiguous content.": {
+   "status": "supported",
+   "evidence": "LinkedIn 备份（私有）第 56 行。简历上没有这一条。"
+  },
+  "Oct 2025 to Apr 2026: Operations Lead, Finance Track, Digital Innovation Challenge. Designed rules and stage processes for a cross-university competition involving 40 to 50 teams, and coordinated sponsors, judges, speakers and partner universities.": {
+   "status": "supported",
+   "evidence": "LinkedIn 备份（私有）第 113–119 行；证据库 evidence_library.md（私有）第 1235–1239 行。"
+  },
+  "May 2025 to Feb 2026: Student Teaching Assistant and Project Contributor, FSHD OpenRD, DKU Innovation and Entrepreneurship Center.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：FSHD OpenRD 一条的头衔行。“DKU Innovation and Entrepreneurship Center”按你 2026-12-14 的决定保留，一字未动。"
+  },
+  "Nov to Dec 2024: Volunteer Team Leader, Duke International Forum. Coordinated 40+ volunteers and supported on-site logistics and speaker timing.": {
+   "status": "supported",
+   "evidence": "LinkedIn 备份（私有）第 92–95 行；证据库 evidence_library.md（私有）第 1261–1264 行。"
+  },
+  "Duke University: B.S., Interdisciplinary Studies: Applied Mathematics and Computational Science; Computer Science; Expected May 2028": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：Education 一栏。学校只写 Duke University。"
+  },
+  "One brief of twelve has been reviewed claim by claim, partly by me and partly by AI.": {
+   "status": "supported",
+   "evidence": "trial-watch README Status；Notion 项目日志（私有） Trial Watch 日志 2026-11-19 19:18：简报 #2 第 1 次运行，8 条全对，你核 5 条、AI 核 3 条。"
+  },
+  "8 of 8: Brief #2, run 1 only. 5 checked by me, 3 by AI.": {
+   "status": "supported",
+   "evidence": "同上。"
+  },
+  "Topic and direction: arrived at the topic in discussion with AI, chose the therapeutic area, and closed the project after two industry mentors said it had gone far enough": {
+   "status": "rewritten",
+   "evidence": "太笼统，查不到“研究设计”具体指什么。Notion 项目日志（私有）里有记录的是：选题是你和 AI 讨论出来的（2026-11-19 的日志）；治疗领域是你 2026-10-18 定的；2026-11-28 你同意收口。新句只写这三件。",
+   "old": "Research design"
+  },
+  "Asked for a second set of cases after the first briefs came back “Evidence insufficient”; an AI model proposed the candidate trials in both rounds": {
+   "status": "rewritten",
+   "evidence": "Notion 项目日志（私有） Trial Watch 日志：第一批候选试验和 3 个变化是 AI 找的（2026-11-05）；2026-11-19 19:20 你对“证据不足”不满意、要求换试验，第二批 5 个试验也是 AI 挑的。所以写成“你要求换一批；两批候选都是 AI 提的”。",
+   "old": "Chose the cases"
+  },
+  "Fact-checking: 5 of the 8 claims in the reviewed brief": {
+   "status": "supported",
+   "evidence": "trial-watch README Status、Credits；Notion 项目日志（私有） Trial Watch 日志 2026-11-19 19:18。"
+  },
+  "Decided on 14 December 2026 to pause the daily refresh": {
+   "status": "new",
+   "evidence": "新加的一条。trial-watch README Status（The daily refresh was paused on 14 Dec 2026）；Notion 项目日志（私有） Trial Watch 日志 2026-12-14 22:40：是你说可以停，AI 执行的。案例页上“每天更新”的说法也一并改成了“到 12/14 为止，现已暂停”。"
+  },
+  "I have not reviewed the deals myself; that review is planned.": {
+   "status": "new",
+   "evidence": "新加的一句。outbound README Who did what（Emma has not reviewed the deals yet; her review is planned）；Notion 项目日志（私有） Outbound 页 2026-12-14 23:02。"
+  },
+  "0: Every check so far was done by AI. My own review is still to do.": {
+   "status": "new",
+   "evidence": "新加的一行证据：人工审过的交易 0 笔。出处同上。"
+  },
+  "Asked for one narrow, useful topic after two calls with industry mentors, and brought the China and United States angle to it": {
+   "status": "rewritten",
+   "evidence": "范围不是你定的：outbound README 2026-12-14 改成了“Scope, sourcing rules, research, code and all checks so far: Claude (AI)”。有记录的是：2026-11-28 00:41 你要求结合两通电话选一个有价值的细方向，中美双边这个角度是你在电话里自己提的（Notion 项目日志（私有） Outbound 页“谁做了什么”）。",
+   "old": "Set the scope"
+  },
+  "Approved the topic and the name on 28 November 2026, approved the re-verified data update of 14 December 2026 before it was pushed, and decided that the daily trial-status check keeps running": {
+   "status": "new",
+   "evidence": "新加的一条，都是有记录的决定：Notion 项目日志（私有） Outbound 页 2026-11-28 01:54（同意题目和名字）、2026-12-14 约 22:20（批准先重新核对再推送）、22:47（每日检查继续跑）。"
+  },
+  "Still to do: review the deals by hand. I have not reviewed any of them yet.": {
+   "status": "rewritten",
+   "evidence": "你还没有审过任何一笔交易（outbound README；Notion 项目日志（私有） Outbound 页 2026-12-14：Emma 核对过的交易 0 笔）。改成“还要做的事”。",
+   "old": "Review"
+  },
+  "I have not yet reviewed this first release, and its numbers have not been checked by a person against the CMS website.": {
+   "status": "supported",
+   "evidence": "glp1-writers README Who did what；Notion 项目日志（私有） GLP-1 Writers 页。"
+  },
+  "I am not quoting any of its findings here until I have.": {
+   "status": "supported",
+   "evidence": "同上：在你审之前，网站不引用它的任何结论。"
+  },
+  "Said, after two calls with industry mentors, that a further portfolio project could be considered. The AI chose this topic and built it, and I had not seen it when it went live.": {
+   "status": "rewritten",
+   "evidence": "Notion 项目日志（私有） GLP-1 Writers 页：你 2026-11-28 01:54 说的是“可以再考虑新的网址和作品”；商业分析这个题目是 AI 选的，上线时你没看过。新句照这个写。",
+   "old": "Asked for a new commercial-analytics project after two calls with industry mentors"
+  },
+  "Own the repository": {
+   "status": "supported",
+   "evidence": "仓库在你的 GitHub 账号 EmmaZhao422 下；该项目 README 的 Who did what 也这样写。"
+  },
+  "Still to do: review the first release": {
+   "status": "supported",
+   "evidence": "glp1-writers README Who did what。"
+  },
+  "The first version of the code was written by an AI model in one day, at my direction, and has not been reviewed line by line by a person.": {
+   "status": "supported",
+   "evidence": "pharma-event-radar README Status、Who did what；Notion 项目日志（私有） Radar 页 2026-12-12 04:15 你的交代。"
+  },
+  "I have not yet verified the market file, the labels or the statistics, and I have not yet labeled any of the 120 held-out events.": {
+   "status": "supported",
+   "evidence": "原句有依据（README 的 Not yet verified by a human 清单）。12/14 在句末补了“120 条 held-out 事件一条也没标”（docs/human_eval/report.md：No human labels yet）。"
+  },
+  "Next: human labels for the 120 held-out events, and my reading of the price provider’s terms.": {
+   "status": "new",
+   "evidence": "新加的一句（Limits 里的“下一步”）。docs/eventstudy_results.md “Decisions that are the owner’s” 第 1 条：条款要你本人在浏览器里读。"
+  },
+  "Took the topic from an industry mentor’s brief (follow every positive and negative event in one drug market) and commissioned the build on 12 December 2026: research first, a written research report, doctoral-level rigor as the target, all code public on GitHub": {
+   "status": "rewritten",
+   "evidence": "题目不是你构思的，是一位业内导师 2026-11-29 给的（Notion 项目日志（私有） Radar 页“题目的来历”）。你做的是 2026-12-12 04:15 把它交给 AI 做，并提了要求：从调研开始、出调研报告、难度对标博士生、代码全部放 GitHub（Notion 项目日志（私有） 2026-12-12 夜班记录）。",
+   "old": "Conceived the project"
+  },
+  "Decided on 14 December 2026 that trial data must come from sources that permit automated access, not from the ClinicalTrials.gov API, and added the price-data key that lets the event study run": {
+   "status": "rewritten",
+   "evidence": "查不到你选市场、定方法 / 来源 / 输出 / “不用密钥”的记录；首版的这些都是 AI 定的。有记录的是你 2026-12-14 约 22:10 的两件事：试验数据改用允许抓取的来源（docs/trial_sources.md 的 Decision；README Honest limitations 写的 owner’s decision），以及把股价数据的 key 加进了仓库设置（Notion 项目日志（私有） Radar 页）。",
+   "old": "Chose the market and the requirements: methods, sources, outputs, and the rule that it runs without secrets"
+  },
+  "Still to do: the nine-item verification checklist in the README, from the market file and the labels to the statistics; blind-label the 120 held-out events, none labeled yet; read the price provider’s terms before per-event price paths can return to the site": {
+   "status": "supported",
+   "evidence": "原句有依据（README 的 9 条清单还在）。12/14 补了两件同样在仓库里写着等你做的事：盲标 120 条（docs/labeling.md）、读股价数据商的条款（docs/eventstudy_results.md）。"
+  },
+  "The first version was written by an AI model in one session, at my direction.": {
+   "status": "supported",
+   "evidence": "pharma-talent-atlas README Who did what；Notion 项目日志（私有） Atlas 页 2026-12-12 04:15 你的交代。"
+  },
+  "Took the topic from an industry mentor’s brief (collect the job postings of the 50 largest pharma companies and keep the record over time) and commissioned the build on 12 December 2026: research first, a written research report, all code public on GitHub": {
+   "status": "rewritten",
+   "evidence": "题目是一位业内导师 2026-11-29 给的，不是你构思的（Notion 项目日志（私有） Atlas 页“题目的来历”）。“不绕过拦截”这条底线，日志里记的是 AI 2026-12-12 04:23 定的，所以放进了 AI 一栏。你做的是 12/12 把题目交给 AI 并提了要求。",
+   "old": "Conceived and direct the project"
+  },
+  "Still to do: verify the registry, the labels and the ontology, the statistical choices and the legal review items listed in the README; blind-label the 100 sampled postings, none labeled yet; settle the questions the two AI reviews leave to the owner": {
+   "status": "supported",
+   "evidence": "原句有依据（README “What Emma still has to verify”）。12/14 补了：盲标 100 条（docs/human_eval/report.md：No human labels yet）、两轮评审留给你定的事（docs/reviews/2026-12-14-round2.md 第 8 节）。"
+  },
+  "As an AI systems and data engineering intern on the Algorithm Team at OpenBayes in Beijing, I worked on making AI and data workflows usable and repeatable: a resumable OCR pipeline for a large PDF corpus, table extraction from annual reports, and training-data conversion for multimodal agents.": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 的头衔和地点；证据库 evidence_library.md（私有）第 238–243 行（你自己的面试表述）。"
+  },
+  "Figures come from my internship handover records.": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 27–30、40–44 行：数字来自实习交接记录，并要求保留单位和范围。提醒：案例页里有几个数（100,475 份、1.986 TB、14,273 / 15,000、19.6%）不在公开简历上，能不能公开仍要你定。"
+  },
+  "After a batch failed that way, I moved to conservative limits and relied on the resumable outputs to recover.": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 353–360、377–382 行。"
+  },
+  "Built the resumable OCR workflow: chunking, bounded GPU concurrency, checkpoints, quality review": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 第一条。"
+  },
+  "Compared MinerU and PaddleOCR-VL on complex tables, numeric formatting and cross-page structure": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 第二条。"
+  },
+  "Converted and validated the datasets, and handed them over in shared storage": {
+   "status": "supported",
+   "evidence": "简历（网站上公开的 Emma_Zhao_Resume.pdf，是 Emma 自己提供的文件）：OpenBayes 第三、四条；证据库 evidence_library.md（私有）第 562–566 行。"
+  },
+  "That all 100,000+ PDFs were processed. That number is the corpus the pipeline was designed for.": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 319–322 行；LinkedIn 备份（私有）第 131 行：十万份是设计覆盖的语料规模，不声称全量处理完成。"
+  },
+  "Any model training or model-quality gain from the converted data": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 259–261、580–582 行。"
+  },
+  "The Algorithm Team’s other systems": {
+   "status": "supported",
+   "evidence": "证据库 evidence_library.md（私有）第 228–234 行：部门里其他同事的系统不能写成你的。"
+  },
+  "The idea and the core features are mine: park the thought in one line, deal with it after the block, a summary of where attention went, background sound, a five-minute start.": {
+   "status": "rewritten",
+   "evidence": "“the product decisions are mine”说得太满。Notion 项目日志（私有） Sidenote 页把两类决定分开记了：你 2026-11-21 02:43 定的是核心玩法（先记下、学完再处理、总结、背景声和场景推荐、开始前五分钟）；名字、双语、不做账号、专注分权重等是 AI 替你定的（都可以改）。新句照这个分法写。",
+   "old": "The idea and the product decisions are mine."
+  },
+  "The name, the no-account design, the focus-score weights and the first version of the code came from an AI coding assistant working from my description.": {
+   "status": "supported",
+   "evidence": "原句（第一版代码是 AI 按你的描述写的）有依据：sidenote README Who made what。12/14 把 AI 替你定的那几样（名字、不做账号、专注分权重）并进了这一句。"
+  },
+  "The idea": {
+   "status": "supported",
+   "evidence": "sidenote README Who made what；Notion 项目日志（私有） Sidenote 页 2026-11-21 02:43。"
+  },
+  "The core features: one-line parking of stray thoughts, dealing with them after the block, the summary, background sound with a scene recommendation, the five-minute start": {
+   "status": "rewritten",
+   "evidence": "同第 76 条：只有核心功能是你定的。改成逐项列出你定的功能。",
+   "old": "The product decisions"
+  },
+  "The review method: each build checked by a different AI model before the next round": {
+   "status": "rewritten",
+   "evidence": "没有证据：仓库 2026-11-21 之后没有改动，之前的提交都是 AI 做的。换成一件有记录、确实是你定的事：Notion 项目日志（私有） Sidenote 页 2026-11-21 03:52，你要求每做完一版换另一个模型检查再改。",
+   "old": "Design and maintain the project"
+  },
+  "Wrote the first version of the code (v0.1, November 2026) from my description": {
+   "status": "supported",
+   "evidence": "sidenote README Who made what。"
+  }
+ },
+ "cut": [
+  {
+   "page": "outbound",
+   "old": "Set the sourcing rules",
+   "why": "来源规则是 AI 定的（outbound README 2026-12-14：Scope, sourcing rules, research, code and all checks so far: Claude (AI)；Notion Outbound 页同）。这一条从“What I did”删掉，并入“What AI did”的第一条“Set the scope and the sourcing rules”。"
+  }
+ ]
+}

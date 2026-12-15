@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trial Watch, a case study | Emma Zhao</title>
-<meta name="description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.">
+<meta name="description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging.">
 <meta name="robots" content="noindex, nofollow">  <!-- REVIEW GATE: remove this line (and fix robots.txt) once Emma has approved the copy -->
 <link rel="canonical" href="https://emmazhao422.github.io/work/trial-watch/">
 <meta name="color-scheme" content="light dark">
@@ -13,19 +13,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Emma Zhao">
 <meta property="og:title" content="Trial Watch, a case study | Emma Zhao">
-<meta property="og:description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.">
+<meta property="og:description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging.">
 <meta property="og:url" content="https://emmazhao422.github.io/work/trial-watch/">
 <meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta property="og:image:alt" content="I put AI to work on pharma and market questions, and say how far each result has been checked. Emma Zhao, emmazhao422.github.io">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trial Watch, a case study | Emma Zhao">
-<meta name="twitter:description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.">
+<meta name="twitter:description" content="Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging.">
 <meta name="twitter:image" content="https://emmazhao422.github.io/assets/og.png">
-<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, and say how far each result has been checked. Emma Zhao, emmazhao422.github.io">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,10 +50,10 @@
     <p class="kicker">An agent that explains why a competitor’s clinical-trial record changed</p>
     <div class="row">
       <div class="main">
-        <p class="lede">Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a daily-refreshed watchlist with an AI agent that investigates each change in public sources and writes a sourced brief.</p>
+        <p class="lede">Pharma competitive-intelligence teams track changes in competitors’ trials. Spotting a change is easy. Explaining why it happened still takes manual digging. Trial Watch pairs a watchlist, refreshed daily until 14 December 2026 and now paused, with an AI agent that investigates each change in public sources and writes a sourced brief.</p>
         <p class="actions"><a class="button" href="https://emmazhao422.github.io/trial-watch/" rel="noopener">Open Trial Watch</a> <a class="quiet" href="https://github.com/EmmaZhao422/trial-watch" rel="noopener">Source on GitHub</a> </p>
       </div>
-      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, alpha</span></dd></div><div><dt>Scope</dt><dd>13 obesity and related trials from Lilly, Novo Nordisk, Amgen, AstraZeneca, Pfizer, Verdiva Bio and Aardvark</dd></div><div><dt>Sources</dt><dd>ClinicalTrials.gov API and record history; public web sources for each brief</dd></div><div><dt>Built with</dt><dd>Python standard library, SQLite, SQL, GitHub Actions, ChatGPT and Claude with web search</dd></div></dl>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, refresh paused</span></dd></div><div><dt>Scope</dt><dd>13 obesity and related trials from Lilly, Novo Nordisk, Amgen, AstraZeneca, Pfizer, Verdiva Bio and Aardvark</dd></div><div><dt>Sources</dt><dd>ClinicalTrials.gov API and record history; public web sources for each brief</dd></div><div><dt>Built with</dt><dd>Python standard library, SQLite, SQL, GitHub Actions, ChatGPT and Claude with web search</dd></div></dl>
     </div>
   </div>
 </header>
@@ -72,14 +72,14 @@
 <section class="band " id="built" aria-labelledby="built-h">
   <div class="wrap row">
     <h2 class="label" id="built-h">What was built</h2>
-    <div class="main prose"><ul class="plain"><li>A watchlist refreshed every day from the ClinicalTrials.gov API by GitHub Actions, with one saved snapshot per day.</li><li>Automated change detection: a SQL query over every registered version of each trial lists each tracked field that differs from the version before.</li><li>An agent instruction, kept under version control, that turns a detected change into a four-part brief: what happened, what sources say, what is still unclear, and the analyst view.</li><li>Every fact in a brief is linked and inferences are labeled. “Evidence insufficient” is an accepted answer.</li><li>An Atom feed of the detected changes.</li></ul></div>
+    <div class="main prose"><ul class="plain"><li>A watchlist refreshed roughly every day from the ClinicalTrials.gov API by GitHub Actions from 6 November to 14 December 2026, with one saved snapshot per run. The daily refresh has been paused since 14 December 2026, and the site shows the data as of the last run.</li><li>Automated change detection: a SQL query over every registered version of each trial lists each tracked field that differs from the version before.</li><li>An agent instruction, kept under version control, that turns a detected change into a four-part brief: what happened, what sources say, what is still unclear, and the analyst view.</li><li>Every fact in a brief is linked and inferences are labeled. “Evidence insufficient” is an accepted answer.</li><li>An Atom feed of the detected changes.</li></ul></div>
   </div>
 </section>
 <section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
   <div class="wrap row">
     <h2 class="label" id="who-did-what-h">Who did what</h2>
     <div class="wide ledger">
-      <div class="col"><h3>What I did</h3><ul><li>Research design</li><li>Chose the cases</li><li>Fact-checking: 5 of the 8 claims in the reviewed brief</li></ul></div>
+      <div class="col"><h3>What I did</h3><ul><li>Topic and direction: arrived at the topic in discussion with AI, chose the therapeutic area, and closed the project after two industry mentors said it had gone far enough</li><li>Asked for a second set of cases after the first briefs came back “Evidence insufficient”; an AI model proposed the candidate trials in both rounds</li><li>Fact-checking: 5 of the 8 claims in the reviewed brief</li><li>Decided on 14 December 2026 to pause the daily refresh</li></ul></div>
       <div class="col"><h3>What AI did</h3><ul><li>Drafted the agent instruction (v0), the watchlist candidates, the change-detection SQL and the site code</li><li>Runs the investigations: ChatGPT or Claude with web search</li><li>Checked the other 3 claims in the reviewed brief</li></ul></div>
     </div>
   </div>

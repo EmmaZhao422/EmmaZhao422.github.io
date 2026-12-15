@@ -2,7 +2,7 @@
 
 Emma Zhao's portfolio site. Plain HTML and CSS, one small script for the dark-mode switch, no framework, no tracking, no third-party requests.
 
-Built by Claude (AI) at Emma's direction on 2026-12-12; a second AI round on 2026-12-14 added two case studies, QA fixes and a print layout. Emma has not yet reviewed the wording. See "What Emma must verify" below before publishing.
+Built by Claude (AI) at Emma's direction on 2026-12-12; a second AI round on 2026-12-14 added two case studies, QA fixes and a print layout. Later on 2026-12-14 an AI agent checked every first-person sentence against evidence and rewrote the ones the evidence did not support (`design-notes/REVIEW_FOR_EMMA.md`). That check was done by AI, not by Emma: she has not yet reviewed the wording. See "What Emma must do before publishing" below.
 
 ## Structure
 
@@ -25,7 +25,7 @@ tools/check.py         link, heading, contrast and banned-word checks
 tools/claims.py        prints the table of every statement and its source
 tools/shoot.py         screenshots (needs Playwright and Chrome)
 tools/og.py            regenerates assets/og.png from the headline
-tools/review_list.py   regenerates design-notes/REVIEW_FOR_EMMA.md (first-person sentences to approve, in Chinese)
+tools/review_list.py   regenerates design-notes/REVIEW_FOR_EMMA.md (first-person sentences with the AI check of 2026-12-14, in Chinese)
 design-notes/          design decisions, build notes with the claims table, the review checklist, screenshots
 ```
 
@@ -75,8 +75,9 @@ Everything in the repository is public once deployed, including `content/site.js
 
 - ~~Add the resume.~~ Done 2026-12-14: `Emma_Zhao_Resume.pdf` at the top level is the file Emma supplied (her base resume with the phone number removed at her request; one page). To replace it, overwrite the file under the same name; `tools/check.py` fails if it is missing.
 - ~~Confirm the LinkedIn address.~~ Done 2026-12-14: Emma gave the address in `links.json` under `linkedin`; it shows in the contact section, the footer and the printed profile.
-- **Approve or rewrite every first-person sentence.** `design-notes/REVIEW_FOR_EMMA.md` lists them by page, in Chinese, with the source of each fact.
-- **Read every claim.** `python3 tools/claims.py` prints each statement on the site next to its source. Facts about work experience come from the base resume, the evidence library and the LinkedIn backup. Facts about the live projects come from each project's README on GitHub as it stood on 2026-12-12; if a README changes, the site should too.
+- **Read the first-person sentences, above all the rewritten ones.** On 2026-12-14 Emma asked that the checklist be verified for her. An AI agent did that: `design-notes/REVIEW_FOR_EMMA.md` lists every first-person sentence by page, in Chinese, with a status (supported, rewritten, cut, new), the evidence, and for a rewritten sentence the old wording. The results are stored in `design-notes/verification_2026-12-14.json`. This is an AI check against documents, several of them written by AI. It is not Emma's approval, and nobody should describe the copy as reviewed by her until she has read it.
+- **Keep the checklist current.** After changing a first-person sentence in `content/site.json`, run `python3 tools/review_list.py`. A sentence the check has not seen is listed as "未核对" (not checked).
+- **Read every claim.** `python3 tools/claims.py` prints each statement on the site next to its source. Facts about work experience come from the base resume, the evidence library and the LinkedIn backup. Facts about the live projects come from each project's repository as it stood on 2026-12-14 (commits in `design-notes/BUILD_NOTES.md`); if a repository changes, the site should too. Figures that move are written with their date ("as of 14 December 2026").
 - **Rewrite "How I work with AI" in her own words.** It is assembled from documented practice, but it speaks in the first person.
 - **Decide about GLP-1 Writers.** Its page says, truthfully, that she has not yet reviewed the first release. Either review the project and update the page, or accept that wording.
 - **Check what may be public** from the OpenBayes internship (corpus sizes, the snapshot success rate, the benchmark).

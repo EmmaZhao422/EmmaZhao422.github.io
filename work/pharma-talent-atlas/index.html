@@ -19,13 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta property="og:image:alt" content="I put AI to work on pharma and market questions, and say how far each result has been checked. Emma Zhao, emmazhao422.github.io">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pharma Talent Atlas, a case study | Emma Zhao">
 <meta name="twitter:description" content="A polite crawler and longitudinal database of job postings from the 50 largest pharma companies.">
 <meta name="twitter:image" content="https://emmazhao422.github.io/assets/og.png">
-<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, and say how far each result has been checked. Emma Zhao, emmazhao422.github.io">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,17 +50,17 @@
     <p class="kicker">A polite crawler and daily record of job postings at the 50 largest pharma companies</p>
     <div class="row">
       <div class="main">
-        <p class="lede">A polite crawler and longitudinal database of job postings from the 50 largest pharma companies. It takes a daily snapshot of each covered company’s public postings, works out when every posting opened, changed and closed, and tags what each one asks for: function, seniority, modality, techniques, therapeutic area and site. Today 34 of the 50 companies are covered and the record holds three crawl days, so anything that needs history is still thin.</p>
+        <p class="lede">A polite crawler and longitudinal database of job postings from the 50 largest pharma companies. It takes a daily snapshot of each covered company’s public postings, works out when every posting opened, changed and closed, and tags what each one asks for: function, seniority, modality, techniques, therapeutic area and site. As of 14 December 2026, 34 of the 50 companies are covered and the record holds three crawl days. That is enough to list what is open and what is new, and not enough for durations, so duration estimates are withheld until the data can carry them.</p>
         <p class="actions"><a class="button" href="https://emmazhao422.github.io/pharma-talent-atlas/" rel="noopener">Open Pharma Talent Atlas</a> <a class="quiet" href="https://github.com/EmmaZhao422/pharma-talent-atlas" rel="noopener">Source on GitHub</a> </p>
       </div>
-      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, early data</span></dd></div><div><dt>Scope</dt><dd>34 of 50 registry companies have a verified, permitted route; 16 have none</dd></div><div><dt>Sources</dt><dd>Public postings only: career-site sitemaps with JobPosting markup, SuccessFactors career sites, and the Eightfold and Greenhouse public job APIs</dd></div><div><dt>Built with</dt><dd>Python, pandas, scikit-learn, DuckDB, Parquet, GitHub Actions, a static dashboard</dd></div></dl>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, early data</span></dd></div><div><dt>Scope</dt><dd>34 of 50 registry companies have a permitted route, and 33 of them complete a full crawl every day; 16 have none</dd></div><div><dt>Sources</dt><dd>Public postings only: career-site sitemaps with JobPosting markup, SuccessFactors career sites, and the Eightfold and Greenhouse public job APIs</dd></div><div><dt>Built with</dt><dd>Python, pandas, scikit-learn, DuckDB, Parquet, GitHub Actions, a static dashboard</dd></div></dl>
     </div>
   </div>
 </header>
 <section class="band review" aria-labelledby="review-h">
   <div class="wrap row">
     <h2 class="label" id="review-h">Review status</h2>
-    <p class="main callout">The first version was written by an AI model in one session, at my direction. An independent AI pass reviewed it the same day and fixed serious problems it found. No person has reviewed any of it yet, and no person has checked any label.</p>
+    <p class="main callout">The first version was written by an AI model in one session, at my direction. An independent AI pass reviewed it the same day and fixed serious problems it found, and another AI pass on 14 December 2026 reviewed the first scheduled crawls. No person has reviewed any of it yet, and no person has checked any label: the blind labeling page holds 0 of 100 so far.</p>
   </div>
 </section>
 <section class="band " id="problem" aria-labelledby="problem-h">
@@ -72,15 +72,15 @@
 <section class="band " id="built" aria-labelledby="built-h">
   <div class="wrap row">
     <h2 class="label" id="built-h">What was built</h2>
-    <div class="main prose"><ul class="plain"><li>A registry of the 50 companies that records each route, its status and the evidence for it.</li><li>A polite client: robots.txt honoured per URL, at most one request every two seconds per host, hard request budgets. A bot challenge, a 429 or a 403 is a stop sign: the route is recorded as gated and left alone.</li><li>Daily snapshots stored as small, byte-deterministic files, so the git history is the dataset’s history.</li><li>A lifecycle engine: a posting counts as closed only after it is missing from two consecutive complete crawls. Partial, failed, gated, empty and capped crawls are never evidence of absence.</li><li>Repost detection, so a near-identical posting at the same site is linked to the earlier one and not counted as new demand.</li><li>Tags for function, seniority, modality, skills and therapeutic area, from rules, a small text model and a pharma ontology.</li><li>A static dashboard: coverage and crawl health, a page per company, an explorer, posting-duration curves, a searchable posting table that links to the original postings, and downloads.</li><li>Description text is not republished, and recruiter and hiring-manager fields are not read.</li></ul></div>
+    <div class="main prose"><ul class="plain"><li>A registry of the 50 companies that records each route, its status and the evidence for it.</li><li>A polite client: robots.txt honoured per URL, at most one request every two seconds per host, hard request budgets. A bot challenge, a 429 or a 403 is a stop sign: the route is recorded as gated and left alone.</li><li>Daily snapshots stored as small, byte-deterministic files, so the git history is the dataset’s history.</li><li>A lifecycle engine: a posting counts as closed only after it is missing from two consecutive complete crawls. Partial, failed, gated, empty and capped crawls are never evidence of absence, and since the second review a complete crawl from which an unusual share of postings has vanished does not count until the next crawl confirms it.</li><li>Repost detection, so a near-identical posting at the same site is linked to the earlier one and not counted as new demand.</li><li>Tags for function, seniority, modality, skills and therapeutic area, from rules, a small text model and a pharma ontology.</li><li>A static dashboard: coverage and crawl health, a page per company, an explorer, a page of new and closed postings with daily flows, a searchable posting table that links to the original postings, and downloads. Duration curves stay off until the data can support them.</li><li>A blind labeling page with a stratified sample of 100 postings and a scoring script. Nobody has used it yet.</li><li>Description text is not republished, and recruiter and hiring-manager fields are not read.</li></ul></div>
   </div>
 </section>
 <section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
   <div class="wrap row">
     <h2 class="label" id="who-did-what-h">Who did what</h2>
     <div class="wide ledger">
-      <div class="col"><h3>What I did</h3><ul><li>Conceived and direct the project</li><li>Own the repository</li><li>Still to do: verify the registry, the labels and the ontology, the statistical choices and the legal review items listed in the README</li></ul></div>
-      <div class="col"><h3>What AI did</h3><ul><li>Claude wrote the initial code, tests, registry conversion and documentation on 12 December 2026, in one session</li><li>A separate AI research pass produced the company and ATS registry and the background notes</li><li>A third, independent AI pass reviewed the result the same day, judged the validation samples and made the fixes listed in the review</li></ul></div>
+      <div class="col"><h3>What I did</h3><ul><li>Took the topic from an industry mentor’s brief (collect the job postings of the 50 largest pharma companies and keep the record over time) and commissioned the build on 12 December 2026: research first, a written research report, all code public on GitHub</li><li>Own the repository</li><li>Still to do: verify the registry, the labels and the ontology, the statistical choices and the legal review items listed in the README; blind-label the 100 sampled postings, none labeled yet; settle the questions the two AI reviews leave to the owner</li></ul></div>
+      <div class="col"><h3>What AI did</h3><ul><li>Claude wrote the initial code, tests, registry conversion and documentation on 12 December 2026, in one session</li><li>Decided at the start not to work around bot checks: a gated route is recorded and left alone</li><li>A separate AI research pass produced the company and ATS registry and the background notes</li><li>A third, independent AI pass reviewed the result the same day, judged the validation samples and made the fixes listed in the review</li><li>A fourth AI pass on 14 December 2026 reviewed the first scheduled crawls, added the closure guard and the detection-rate estimate, and withheld the duration estimates. A separate AI session built the blind labeling page.</li></ul></div>
     </div>
   </div>
 </section>
@@ -91,12 +91,15 @@
       <table class="evidence">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
         <tbody>
-<tr><th scope="row">34 of 50</th><td>Registry companies with a verified, permitted route</td><td>The 16 without one include Pfizer, Gilead, Regeneron, Biogen and Vertex, so nothing here describes the top 50 as a whole.</td></tr>
-<tr><th scope="row">22,518</th><td>Open postings on the latest crawl, as read on 14 December 2026</td><td>Postings are not hires. Some sitemaps cover a whole conglomerate or plasma-collection centres, so the count includes roles outside pharma research and development.</td></tr>
-<tr><th scope="row">3</th><td>Crawl days in the record</td><td>Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.</td></tr>
+<tr><th scope="row">34 of 50</th><td>Registry companies with a verified, permitted route</td><td>33 of them complete a full crawl every day; one has a capped listing. The 16 without a route include Pfizer, Gilead, Regeneron, Biogen and Vertex, so nothing here describes the top 50 as a whole.</td></tr>
+<tr><th scope="row">22,524</th><td>Postings not confirmed closed, as of 14 December 2026</td><td>It includes 1,215 postings that were missing from the latest crawl and wait for a second absence. Postings are not hires. Some sitemaps cover a whole conglomerate or plasma-collection centres, so the count includes roles outside pharma research and development.</td></tr>
+<tr><th scope="row">3</th><td>Crawl days in the record</td><td>Too few for durations. Duration estimates are withheld until a group has 20 postings at risk and 10 observed closures, and no comparison test runs before 28 days of record. On today’s data no median survives.</td></tr>
+<tr><th scope="row">195</th><td>Confirmed closures so far, 28 of them flagged</td><td>All happened within two days of the first crawl, so they say nothing about how long postings last. The flags are 20 postings whose page was never read and 8 re-listed under a new id. The count depends on the rule: 1,468 if one absence closed a posting. Nobody has opened a closed posting’s page to confirm it.</td></tr>
+<tr><th scope="row">99.70%</th><td>Posting-days known to be alive that a complete crawl listed: 58 missed of 19,588, across 33 routes</td><td>The detection rate behind the closure rule, computed by AI from three days. Only misses followed by a return are seen, so the true miss rate can be higher. One route, Abbott, is at 96.77% and its flows are labeled unreliable.</td></tr>
+<tr><th scope="row">0 of 100</th><td>Sampled postings labeled by a person on the blind labeling page</td><td>As of 14 December 2026. Every tag accuracy figure below is one AI model judging another.</td></tr>
 <tr><th scope="row">92% and 81%</th><td>Function tags and modality tags judged right in a fresh sample of 40 real postings, after fixes</td><td>Judged by an AI, not by a person. The first sample of 60 scored 76% and 64%. Intervals are about 10 to 20 points either way, and nobody has measured what the tags miss.</td></tr>
 <tr><th scope="row">12% to 37%</th><td>Where a share shown as 16% among covered postings could fall for all 50 companies</td><td>Worst-case bounds from the coverage-bias report. The gaps are not random.</td></tr>
-<tr><th scope="row">7</th><td>Most-severe findings in the independent AI review, including a block that could be stored as a complete crawl with zero postings</td><td>The review marks six as fixed in the code. The seventh, third-party personal data, was removed from the files but is still in the git history.</td></tr>
+<tr><th scope="row">7</th><td>Most-severe findings in the first independent AI review, including a block that could be stored as a complete crawl with zero postings</td><td>The review marks six as fixed in the code. The seventh, third-party personal data, was removed from the files but is still in the git history.</td></tr>
         </tbody>
       </table>
     </div>
@@ -105,7 +108,7 @@
 <section class="band " id="limits" aria-labelledby="limits-h">
   <div class="wrap row">
     <h2 class="label" id="limits-h">Limits and next steps</h2>
-    <div class="main prose"><ul class="plain"><li>Postings are not hires. A posting can be cancelled, filled internally, kept open as a talent pipeline, or cover several hires.</li><li>Coverage is partial and biased. The missing companies are mostly those whose only route is a gated Workday tenant, plus most hiring in Japan and China.</li><li>No history before 12 December 2026.</li><li>One description in five is not English and is tagged only partially. Skill and therapeutic-area tags are unvalidated.</li><li>The first commit contained some third-party personal data. It was removed from the files but is still in the git history; removing it needs a history rewrite, which has not been done.</li><li>No site’s terms of use have been read. Following robots.txt is not the same as following the terms.</li></ul></div>
+    <div class="main prose"><ul class="plain"><li>Postings are not hires. A posting can be cancelled, filled internally, kept open as a talent pipeline, or cover several hires.</li><li>Coverage is partial and biased. The missing companies are mostly those whose only route is a gated Workday tenant, plus most hiring in Japan and China.</li><li>No history before 12 December 2026. Durations and trends need months of daily crawls.</li><li>A complete crawl can still miss live postings. One company’s listing dropped 48 postings for a day and brought them back, so its new and closed counts are labeled unreliable.</li><li>One description in five is not English and is tagged only partially. Skill and therapeutic-area tags are unvalidated.</li><li>The first commit contained some third-party personal data. It was removed from the files but is still in the git history; removing it needs a history rewrite, which has not been done.</li><li>No site’s terms of use have been read. Following robots.txt is not the same as following the terms.</li></ul></div>
   </div>
 </section>
 <nav class="band pager" aria-label="More case studies">
