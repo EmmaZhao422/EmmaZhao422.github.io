@@ -20,7 +20,7 @@
     ]
   },
 
-  "work_intro": "Five case studies. Each one states the problem, what exists today, who did what, and how far the result has been checked. The last column says where that checking stands.",
+  "work_intro": "Seven case studies. Each one states the problem, what exists today, who did what, and how far the result has been checked. The last column says where that checking stands.",
 
   "work": [
     {
@@ -183,6 +183,129 @@
     },
 
     {
+      "slug": "pharma-event-radar",
+      "title": "Pharma Event Radar",
+      "kicker": "Market-event intelligence for one drug market, starting with obesity and GLP-1 drugs",
+      "status": "Live, research prototype",
+      "status_kind": "live",
+      "check": {"t": "Reviewed by AI only; not yet human-verified", "src": "GH pharma-event-radar README Status, Who did what"},
+      "year": "2026",
+      "summary": {"t": "Every day a pipeline pulls free public sources, turns everything into one event schema, links drugs and companies, labels each event’s type and its polarity for each entity, groups duplicate reports into stories, scores importance, screens FAERS for drug-safety reporting signals, and publishes a static dashboard, a weekly brief and feeds. It is a research prototype: not medical advice, not investment advice. The event-study step exists in code but has not yet been run on real prices.", "src": "GH pharma-event-radar README intro, Status, Honest limitations"},
+      "facts": [
+        ["Scope", {"t": "First market: obesity, GLP-1 and incretin drugs (Wegovy, Zepbound, Foundayo, the late-stage pipeline and their sponsors)", "src": "GH pharma-event-radar README intro"}],
+        ["Sources", {"t": "openFDA, FDA and EMA feeds, the Federal Register, SEC EDGAR, Nasdaq Nordic, PR Newswire, trade-press feeds, Europe PMC and FAERS counts", "src": "GH pharma-event-radar README Architecture"}],
+        ["Built with", {"t": "Python, pandas, scikit-learn, SQLite, GitHub Actions, a static dashboard with RSS and JSON feeds", "src": "GH pharma-event-radar README What is in the box, GitHub Actions; pyproject.toml dependencies"}]
+      ],
+      "review": {"t": "The first version of the code was written by an AI model in one day, at my direction, and has not been reviewed line by line by a person. A second AI session reviewed it the same day and found and fixed two critical problems. That is not a human review. I have not yet verified the market file, the labels or the statistics.", "src": "GH pharma-event-radar README Status, Who did what; docs/reviews/2026-12-12-round1.md Summary"},
+      "problem": [
+        {"t": "People who follow a drug class need to know what changed, for whom it matters and how sure the tool is, without reading forty feeds. Most market-moving facts in pharma are state changes in official records: a new Drugs@FDA row, a recall, a shortage entry, a Federal Register rule, an 8-K. Those can be detected with exact dates and no language model, so the project reads registries first and news second.", "src": "GH pharma-event-radar README Why, and for whom; docs/first_results.md What a reader should take from this run"}
+      ],
+      "built": [
+        {"t": "24 source adapters behind one interface, with a polite client: rate limits, retries, and robots.txt rules honoured with no bypass.", "src": "GH pharma-event-radar README What is in the box, Architecture"},
+        {"t": "One event schema with 17 event types and a polarity for each entity. Every event shows how its type was decided: source structure, named rules, or a calibrated text model.", "src": "GH pharma-event-radar README What is in the box, Why, and for whom"},
+        {"t": "Story clustering that joins duplicate reports, and links a registry row to the company announcement about it.", "src": "GH pharma-event-radar README What is in the box; docs/first_results.md What was collected"},
+        {"t": "A FAERS safety screen: PRR, ROR, an Information Component with shrinkage, false-discovery control, quarterly trends and change points. The review added a negative-control calibration and a background that leaves the drug class out.", "src": "GH pharma-event-radar README Why, and for whom, What is in the box, Who did what"},
+        {"t": "Event-study code (market model, abnormal returns, several test statistics), verified against textbook formulas on synthetic data only.", "src": "GH pharma-event-radar README What is in the box, Added by the review of 2026-12-12"},
+        {"t": "A static dashboard, a weekly brief, and RSS and JSON feeds, refreshed twice a day by GitHub Actions without any secrets.", "src": "GH pharma-event-radar README GitHub Actions, What is in the box"},
+        {"t": "A second market definition that runs through the same code in the tests, to show that adding a market needs no Python changes.", "src": "GH pharma-event-radar README How to add a market"}
+      ],
+      "ledger": {
+        "left_title": "What I did",
+        "right_title": "What AI did",
+        "left": [
+          {"t": "Conceived the project", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "Chose the market and the requirements: methods, sources, outputs, and the rule that it runs without secrets", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "Own the repository", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "Still to do: the nine-item verification checklist in the README, from the market file and the labels to the statistics", "src": "GH pharma-event-radar README Who did what (Not yet verified by a human)"}
+        ],
+        "right": [
+          {"t": "Claude wrote the initial code, tests, market configuration, documentation and README on 12 December 2026, ran the first live ingest and produced the first results", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "A separate AI research pass collected the source notes and the 37 dated seed events", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "A second Claude session, which had not written the code, reviewed it the same day: it re-derived the statistics, fixed what the review lists as fixed, and added the calibration analyses and a held-out evaluation protocol", "src": "GH pharma-event-radar README Who did what"},
+          {"t": "A separate AI session redesigned the front end", "src": "GH pharma-event-radar README Who did what"}
+        ]
+      },
+      "evidence": [
+        {"figure": "718 events", "measures": "Events in the live data, grouped into 627 stories and dated 23 December 2023 to 14 December 2026", "scope": "A count of what free, permitted sources returned, as read on 14 December 2026. News coverage is thin by design, so this is not the whole market.", "src": "WEB pharma-event-radar data/meta.json (generated 2026-12-15T02:00Z: counts.events 718, counts.stories 627, date_range); GH README Honest limitations (Thin news)"},
+        {"figure": "0.865", "measures": "Share of event-type labels that agree with a gold set of 37 real events (Cohen’s kappa 0.84)", "scope": "A development-set number on AI-assigned labels. The first run scored 0.51, and the rules were then changed after reading the errors. No untouched test set exists yet.", "src": "GH pharma-event-radar docs/first_results.md Classifier quality + Addendum (gold-set figures reproduce); WEB data/quality.json gold.n 37, gold.accuracy 0.8649"},
+        {"figure": "257 of 418", "measures": "Drug and reaction pairs that meet the safety screening rule in FAERS (data version 2026-10-28)", "scope": "Reporting statistics. Not incidence, not relative risk, not evidence of causation. A screen, never a risk estimate.", "src": "GH pharma-event-radar docs/first_results.md Safety signals; README Honest limitations; WEB data/meta.json counts.signal_pairs 418"},
+        {"figure": "13 of 79", "measures": "Negative-control pairs (a watched drug with a reaction that has no known link to it) that still meet the screening rule", "scope": "An empirical false-positive rate of 16%. The control list was chosen by an AI and needs a clinician.", "src": "GH pharma-event-radar docs/first_results.md Addendum 2026-12-12 (Safety signals after two sensitivity analyses); README Added by the review of 2026-12-12"},
+        {"figure": "2 of 2", "measures": "Critical problems found by the independent AI review that were fixed in the same round; 5 of 7 high-severity findings were also fixed", "scope": "Found and fixed by an AI reviewer. Nothing in the review has been checked by a person.", "src": "GH pharma-event-radar docs/reviews/2026-12-12-round1.md Summary table and header"},
+        {"figure": "0", "measures": "Event studies run on real share prices", "scope": "All event-study numbers so far come from synthetic series. The live data file reports the event study as unavailable: no price data.", "src": "GH pharma-event-radar README Status, Honest limitations; docs/first_results.md Event study; WEB data/eventstudy.json status.available false (2026-12-15T02:00Z)"}
+      ],
+      "limits": [
+        {"t": "ClinicalTrials.gov is not ingested, because its robots.txt disallows the API path. Trial milestones appear only when a company announces them.", "src": "GH pharma-event-radar README Honest limitations"},
+        {"t": "News is thin: only free sources that permit automated access. Lilly’s own announcements are largely missing while Novo’s are present, which biases anything that compares the two.", "src": "GH pharma-event-radar README Honest limitations"},
+        {"t": "A robots.txt rule was once not honoured: a parser bug let the first scheduled run fetch ClinicalTrials.gov’s API. The bug was fixed and the data removed.", "src": "GH pharma-event-radar README Added by the review of 2026-12-12; docs/first_results.md Addendum, Corrections 3"},
+        {"t": "SEC filings are not refreshed by the scheduled run until a contact address is set for it.", "src": "GH pharma-event-radar README Added by the review of 2026-12-12, GitHub Actions"},
+        {"t": "Polarity is a prior, not a surprise measure: a positive readout that disappoints expectations is still labeled positive.", "src": "GH pharma-event-radar README Honest limitations"},
+        {"t": "Next: a human-labeled held-out set, and the first event-study table on real prices.", "src": "GH pharma-event-radar docs/first_results.md What a reader should take from this run, Event study; README Who did what checklist 4, 8"}
+      ],
+      "links": [["Open Pharma Event Radar", "pharma_event_radar_live"], ["Source on GitHub", "pharma_event_radar"]]
+    },
+
+    {
+      "slug": "pharma-talent-atlas",
+      "title": "Pharma Talent Atlas",
+      "kicker": "A polite crawler and daily record of job postings at the 50 largest pharma companies",
+      "status": "Live, early data",
+      "status_kind": "live",
+      "check": {"t": "34 of 50 companies covered; tags judged by AI only", "src": "WEB pharma-talent-atlas data/meta.json coverage; GH pharma-talent-atlas README Honest limitations"},
+      "year": "2026",
+      "summary": {"t": "A polite crawler and longitudinal database of job postings from the 50 largest pharma companies. It takes a daily snapshot of each covered company’s public postings, works out when every posting opened, changed and closed, and tags what each one asks for: function, seniority, modality, techniques, therapeutic area and site. Today 34 of the 50 companies are covered and the record holds three crawl days, so anything that needs history is still thin.", "src": "GH pharma-talent-atlas README intro, Status; WEB pharma-talent-atlas overview and data/meta.json (crawl_days 3, coverage ok 34)"},
+      "facts": [
+        ["Scope", {"t": "34 of 50 registry companies have a verified, permitted route; 16 have none", "src": "WEB pharma-talent-atlas overview (Coverage); data/meta.json coverage.by_coverage"}],
+        ["Sources", {"t": "Public postings only: career-site sitemaps with JobPosting markup, SuccessFactors career sites, and the Eightfold and Greenhouse public job APIs", "src": "GH pharma-talent-atlas README What is covered today, Legal and ethical stance"}],
+        ["Built with", {"t": "Python, pandas, scikit-learn, DuckDB, Parquet, GitHub Actions, a static dashboard", "src": "GH pharma-talent-atlas README Architecture, The dashboard; pyproject.toml dependencies"}]
+      ],
+      "review": {"t": "The first version was written by an AI model in one session, at my direction. An independent AI pass reviewed it the same day and fixed serious problems it found. No person has reviewed any of it yet, and no person has checked any label.", "src": "GH pharma-talent-atlas README Status, Who did what, Honest limitations"},
+      "problem": [
+        {"t": "A single scrape shows what is open today. A daily record can show how long research roles stay open compared with commercial ones, when a company starts asking for radiopharmaceutical chemists, and which sites are growing. Hiring is one of the few R&D signals that is public and early.", "src": "GH pharma-talent-atlas README intro"}
+      ],
+      "built": [
+        {"t": "A registry of the 50 companies that records each route, its status and the evidence for it.", "src": "GH pharma-talent-atlas README Architecture, How to add a company"},
+        {"t": "A polite client: robots.txt honoured per URL, at most one request every two seconds per host, hard request budgets. A bot challenge, a 429 or a 403 is a stop sign: the route is recorded as gated and left alone.", "src": "GH pharma-talent-atlas README Legal and ethical stance"},
+        {"t": "Daily snapshots stored as small, byte-deterministic files, so the git history is the dataset’s history.", "src": "GH pharma-talent-atlas README Architecture"},
+        {"t": "A lifecycle engine: a posting counts as closed only after it is missing from two consecutive complete crawls. Partial, failed, gated, empty and capped crawls are never evidence of absence.", "src": "GH pharma-talent-atlas README Methods (Lifecycle)"},
+        {"t": "Repost detection, so a near-identical posting at the same site is linked to the earlier one and not counted as new demand.", "src": "GH pharma-talent-atlas README Methods (Reposts)"},
+        {"t": "Tags for function, seniority, modality, skills and therapeutic area, from rules, a small text model and a pharma ontology.", "src": "GH pharma-talent-atlas README Methods (Extraction)"},
+        {"t": "A static dashboard: coverage and crawl health, a page per company, an explorer, posting-duration curves, a searchable posting table that links to the original postings, and downloads.", "src": "GH pharma-talent-atlas README The dashboard"},
+        {"t": "Description text is not republished, and recruiter and hiring-manager fields are not read.", "src": "GH pharma-talent-atlas README Legal and ethical stance"}
+      ],
+      "ledger": {
+        "left_title": "What I did",
+        "right_title": "What AI did",
+        "left": [
+          {"t": "Conceived and direct the project", "src": "GH pharma-talent-atlas README Who did what"},
+          {"t": "Own the repository", "src": "GH pharma-talent-atlas README Who did what"},
+          {"t": "Still to do: verify the registry, the labels and the ontology, the statistical choices and the legal review items listed in the README", "src": "GH pharma-talent-atlas README Who did what (What Emma still has to verify)"}
+        ],
+        "right": [
+          {"t": "Claude wrote the initial code, tests, registry conversion and documentation on 12 December 2026, in one session", "src": "GH pharma-talent-atlas README Who did what"},
+          {"t": "A separate AI research pass produced the company and ATS registry and the background notes", "src": "GH pharma-talent-atlas README Who did what"},
+          {"t": "A third, independent AI pass reviewed the result the same day, judged the validation samples and made the fixes listed in the review", "src": "GH pharma-talent-atlas README Who did what"}
+        ]
+      },
+      "evidence": [
+        {"figure": "34 of 50", "measures": "Registry companies with a verified, permitted route", "scope": "The 16 without one include Pfizer, Gilead, Regeneron, Biogen and Vertex, so nothing here describes the top 50 as a whole.", "src": "WEB pharma-talent-atlas data/meta.json (generated 2026-12-15T00:11Z: coverage.by_coverage ok 34, no_permitted_route 16); GH README What is covered today"},
+        {"figure": "22,518", "measures": "Open postings on the latest crawl, as read on 14 December 2026", "scope": "Postings are not hires. Some sitemaps cover a whole conglomerate or plasma-collection centres, so the count includes roles outside pharma research and development.", "src": "WEB pharma-talent-atlas data/meta.json counts.postings_open 22518, data_through 2026-12-14; WEB overview (Hiring now caveats)"},
+        {"figure": "3", "measures": "Crawl days in the record", "scope": "Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.", "src": "WEB pharma-talent-atlas overview; data/meta.json counts.crawl_days 3"},
+        {"figure": "92% and 81%", "measures": "Function tags and modality tags judged right in a fresh sample of 40 real postings, after fixes", "scope": "Judged by an AI, not by a person. The first sample of 60 scored 76% and 64%. Intervals are about 10 to 20 points either way, and nobody has measured what the tags miss.", "src": "GH pharma-talent-atlas README Honest limitations (Tags are machine-made); docs/reviews/2026-12-12-round1.md Verdict 2, X1"},
+        {"figure": "12% to 37%", "measures": "Where a share shown as 16% among covered postings could fall for all 50 companies", "scope": "Worst-case bounds from the coverage-bias report. The gaps are not random.", "src": "GH pharma-talent-atlas README Honest limitations (Coverage is partial and biased); WEB overview (Coverage)"},
+        {"figure": "7", "measures": "Most-severe findings in the independent AI review, including a block that could be stored as a complete crawl with zero postings", "scope": "The review marks six as fixed in the code. The seventh, third-party personal data, was removed from the files but is still in the git history.", "src": "GH pharma-talent-atlas docs/reviews/2026-12-12-round1.md Findings at a glance (seven rows marked S1: P1, C1, C2, C6, L1, X1, R1)"}
+      ],
+      "limits": [
+        {"t": "Postings are not hires. A posting can be cancelled, filled internally, kept open as a talent pipeline, or cover several hires.", "src": "GH pharma-talent-atlas README Honest limitations"},
+        {"t": "Coverage is partial and biased. The missing companies are mostly those whose only route is a gated Workday tenant, plus most hiring in Japan and China.", "src": "GH pharma-talent-atlas README Honest limitations"},
+        {"t": "No history before 12 December 2026.", "src": "GH pharma-talent-atlas README Honest limitations"},
+        {"t": "One description in five is not English and is tagged only partially. Skill and therapeutic-area tags are unvalidated.", "src": "GH pharma-talent-atlas README Honest limitations"},
+        {"t": "The first commit contained some third-party personal data. It was removed from the files but is still in the git history; removing it needs a history rewrite, which has not been done.", "src": "GH pharma-talent-atlas README Legal and ethical stance, Who did what item 6"},
+        {"t": "No site’s terms of use have been read. Following robots.txt is not the same as following the terms.", "src": "GH pharma-talent-atlas README Legal and ethical stance"}
+      ],
+      "links": [["Open Pharma Talent Atlas", "pharma_talent_atlas_live"], ["Source on GitHub", "pharma_talent_atlas"]]
+    },
+
+    {
       "slug": "openbayes-pipelines",
       "title": "Document and dataset pipelines",
       "kicker": "Making large OCR and data-conversion runs recoverable, at OpenBayes",
@@ -288,25 +411,17 @@
     }
   ],
 
+  "in_development_title": "Also live",
   "in_development": [
     {
-      "title": "Pharma Event Radar",
-      "kicker": {"t": "Market-event intelligence for the obesity drug market: multi-source ingestion, event classification, FAERS safety-signal statistics and event-study analytics.", "src": "BRIEF"},
-      "status": "In development",
-      "link": "pharma_event_radar"
-    },
-    {
-      "title": "Pharma Talent Atlas",
-      "kicker": {"t": "A longitudinal database of job postings from the top 50 pharma companies, read from public ATS endpoints: posting lifecycles, skill and modality extraction, survival analysis.", "src": "BRIEF"},
-      "status": "In development",
-      "link": "pharma_talent_atlas"
-    },
-    {
       "title": "Agent Office",
-      "kicker": {"t": "A small 3D office where my Claude agents work on a schedule: a job-posting verifier, a market-event analyst, a crawl operator, a fact-checker, a Notion keeper and others. Their real activity log drives the scene.", "src": "BRIEF (coordinator update, 2026-12-12); GH agent-office README"},
-      "status": "In development",
-      "link": "agent_office",
-      "live": "agent_office_live"
+      "kicker": {"t": "A small cartoon 3D office that shows my AI agents. A character moves only when that agent’s real, append-only activity log says so. The first seven shifts were started by hand on 12 December 2026; the scheduled tasks are not enabled yet, and the site says so.", "src": "GH agent-office README intro, What is real, The team; GH agent-office schedule.json note (tasks not created, every shift enabled=false, seven shifts of 2026-12-12 started by hand); WEB agent-office (quiet-office banner)"},
+      "status": "Live, schedule not enabled",
+      "status_kind": "dev",
+      "link": "agent_office_live",
+      "repo": "agent_office",
+      "more": "agent_office_agents",
+      "more_label": "what each agent does"
     }
   ],
 

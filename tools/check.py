@@ -42,7 +42,9 @@ for f, p in parsed.items():
         path, _, frag = h.partition("#")
         tf = target(path) if path else f
         if path == "/Emma_Zhao_Resume.pdf":
-            if not tf.exists(): print(f"note: {path} is a placeholder; Emma must add the PDF")
+            # The resume is Emma's own file (added 2026-12-14, phone number removed at her request). It must exist and be a PDF.
+            if not tf.exists(): problems.append(f"{rel}: resume PDF missing ({path})")
+            elif tf.read_bytes()[:5] != b"%PDF-": problems.append(f"{rel}: {path} is not a PDF")
             continue
         if not tf.exists(): problems.append(f"{rel}: broken link {h}"); continue
         if frag and tf.suffix == ".html":
@@ -51,8 +53,13 @@ for f, p in parsed.items():
 
 text = "\n".join(f.read_text(encoding="utf-8") for f in pages)
 for banned, why in [("Kunshan", "school must be written only as Duke University"), ("GPA", "no GPA"),
-                    ("9196415694", "no phone number"), ("919-", "no phone number"), ("linkedin.com", "LinkedIn slug unconfirmed")]:
+                    ("9196415694", "no phone number"), ("919-", "no phone number")]:
     if banned in text: problems.append(f"banned string present: {banned!r} ({why})")
+# LinkedIn: only the address Emma confirmed on 2026-12-14 (content/links.json) may appear.
+import json
+_li = json.loads((ROOT / "content" / "links.json").read_text(encoding="utf-8")).get("linkedin", "")
+for m in set(re.findall(r'https?://[a-z.]*linkedin\.com[^"\s<]*', text)):
+    if m != _li: problems.append(f"unexpected LinkedIn address: {m}")
 
 def lum(h):
     v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]

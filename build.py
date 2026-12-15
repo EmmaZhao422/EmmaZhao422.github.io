@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
 LINKS = json.loads((ROOT / "content" / "links.json").read_text(encoding="utf-8"))
 BASE = LINKS["site_url"].rstrip("/")
-BUILD_DATE = "2026-12-12"
+BUILD_DATE = "2026-12-14"
 
 
 def t(item):
@@ -36,10 +36,11 @@ def ext(url):
 
 # ---------------------------------------------------------------- page shell
 
-def head(title, description, path, og_type="website", extra=""):
+def head(title, description, path, og_type="website", extra="", page=""):
     url = BASE + path
+    og_alt = html.escape(f"{t(SITE['home']['headline'])} {SITE['site']['name']}, {BASE.replace('https://', '')}", quote=True)
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en"{page}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,7 +59,14 @@ def head(title, description, path, og_type="website", extra=""):
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{og_alt}">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title, quote=True)}">
+<meta name="twitter:description" content="{html.escape(description, quote=True)}">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image:alt" content="{og_alt}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,12 +94,13 @@ def header(current=""):
 
 
 def footer():
-    gh = link("github")
+    gh, li = link("github"), link("linkedin")
+    li_html = f' <span class="sep" aria-hidden="true">/</span> <a href="{li}"{ext(li)}>LinkedIn</a>' if li else ""
     return f"""</main>
 <footer class="site-footer">
   <div class="wrap foot">
     <p>{e(SITE['site']['colophon'])}</p>
-    <p><a href="mailto:{link('email')}">{link('email')}</a> <span class="sep" aria-hidden="true">/</span> <a href="{gh}"{ext(gh)}>GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+    <p><a href="mailto:{link('email')}">{link('email')}</a> <span class="sep" aria-hidden="true">/</span> <a href="{gh}"{ext(gh)}>GitHub</a>{li_html} <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
@@ -123,10 +132,11 @@ def home():
               "sameAs": [u for u in (link("github"), link("linkedin")) if u],
               "alumniOf": {"@type": "CollegeOrUniversity", "name": SITE["education"]["school"]}}
     ld = '<script type="application/ld+json">' + json.dumps(person) + "</script>\n"
-    out = head(SITE["site"]["title"], SITE["site"]["description"], "/", extra=ld)
+    out = head(SITE["site"]["title"], SITE["site"]["description"], "/", extra=ld, page=' class="home"')
     out += header()
     out += f"""<section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
+    <p class="print-only print-id"><strong>{e(SITE['site']['name'])}</strong> <span>{link('email')}</span> <span>{link('github').replace('https://', '')}</span>{('<span>' + link('linkedin').replace('https://www.', '').rstrip('/') + '</span>') if link('linkedin') else ''} <span>{BASE.replace('https://', '')}</span></p>
     <h1 id="hero-h">{e(h['headline'])}</h1>
     <div class="row hero-row">
       <div class="main">
@@ -155,19 +165,22 @@ def home():
     dev = ""
     for w in SITE["in_development"]:
         url = link(w["link"])
-        live = link(w.get("live", ""))
-        extra = "Repository on GitHub"
-        if live:
-            extra += f'; <a class="raised" href="{live}"{ext(live)}>preview page</a>'
+        extra = []
+        if link(w.get("repo", "")):
+            r = link(w["repo"])
+            extra.append(f'<a class="raised" href="{r}"{ext(r)} aria-label="Source on GitHub: {e(w["title"])}">Source on GitHub</a>')
+        if link(w.get("more", "")):
+            m = link(w["more"])
+            extra.append(f'<a class="raised" href="{m}"{ext(m)}>{html.escape(w["more_label"])}</a>')
         dev += f"""      <li class="entry">
         <h3><a href="{url}"{ext(url)}>{e(w['title'])}</a></h3>
         <p class="kicker">{e(w['kicker'])}</p>
-        <p class="state">{status('dev', w['status'])}<span class="check">{extra}</span></p>
+        <p class="state">{status(w.get('status_kind', 'dev'), w['status'])}<span class="check">{'; '.join(extra)}</span></p>
       </li>
 """
     more = ""
     for m in SITE["more_projects"]:
-        ls = " ".join(f'<a href="{link(k)}"{ext(link(k))}>{html.escape(lbl)}</a>' for lbl, k in m["links"] if link(k))
+        ls = " ".join(f'<a href="{link(k)}"{ext(link(k))}' + (f' aria-label="{html.escape(lbl)}: {e(m["title"])}"' if lbl == "Source" else "") + f'>{html.escape(lbl)}</a>' for lbl, k in m["links"] if link(k))
         ls = f'<p class="links">{ls}</p>' if ls else ""
         more += f"""      <li>
         <h3>{e(m['title'])}</h3>
@@ -179,10 +192,10 @@ def home():
       <p class="intro">{e(SITE['work_intro'])}</p>
       <ol class="index">
 {rows}      </ol>
-      <h3 class="sub">In development</h3>
+      <h3 class="sub sub-dev">{e(SITE.get('in_development_title', 'In development'))}</h3>
       <ul class="index index-dev">
 {dev}      </ul>
-      <h3 class="sub">Smaller projects</h3>
+      <h3 class="sub sub-more">Smaller projects</h3>
       <ul class="more">
 {more}      </ul>
     </div>
@@ -262,7 +275,14 @@ def home():
 
 def case(w, prev_w, next_w):
     path = f"/work/{w['slug']}/"
-    out = head(f"{w['title']}: {w['kicker']} | Emma Zhao", t(w["summary"]), path, "article")
+    title = f"{w['title']}: {w['kicker']} | Emma Zhao"
+    if len(title) > 70:  # search results and validators cut long titles; the kicker is on the page itself
+        title = f"{w['title']}, a case study | Emma Zhao"
+    desc = t(w["summary"])
+    if len(desc) > 300:  # keep link previews readable: whole sentences up to about 300 characters
+        cut = desc[:300].rfind(". ")
+        desc = desc[:cut + 1] if cut > 80 else desc
+    out = head(title, desc, path, "article")
     out += header()
     facts = "".join(f"<div><dt>{html.escape(k)}</dt><dd>{e(v)}</dd></div>" for k, v in w["facts"])
     facts = f"<div><dt>Status</dt><dd>{status(w['status_kind'], w['status'])}</dd></div>" + facts

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Event Radar, a case study | Emma Zhao</title>
+<meta name="description" content="Every day a pipeline pulls free public sources, turns everything into one event schema, links drugs and companies, labels each event’s type and its polarity for each entity, groups duplicate reports into stories, scores importance, screens FAERS for drug-safety reporting signals, and publishes a static dashboard, a weekly brief and feeds. It is a research prototype: not medical advice, not investment advice. The event-study step exists in code but has not yet been run on real prices.">
+<meta name="robots" content="noindex, nofollow">  <!-- REVIEW GATE: remove this line (and fix robots.txt) once Emma has approved the copy -->
+<link rel="canonical" href="https://emmazhao422.github.io/work/pharma-event-radar/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emma Zhao">
+<meta property="og:title" content="Pharma Event Radar, a case study | Emma Zhao">
+<meta property="og:description" content="Every day a pipeline pulls free public sources, turns everything into one event schema, links drugs and companies, labels each event’s type and its polarity for each entity, groups duplicate reports into stories, scores importance, screens FAERS for drug-safety reporting signals, and publishes a static dashboard, a weekly brief and feeds. It is a research prototype: not medical advice, not investment advice. The event-study step exists in code but has not yet been run on real prices.">
+<meta property="og:url" content="https://emmazhao422.github.io/work/pharma-event-radar/">
+<meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pharma Event Radar, a case study | Emma Zhao">
+<meta name="twitter:description" content="Every day a pipeline pulls free public sources, turns everything into one event schema, links drugs and companies, labels each event’s type and its polarity for each entity, groups duplicate reports into stories, scores importance, screens FAERS for drug-safety reporting signals, and publishes a static dashboard, a weekly brief and feeds. It is a research prototype: not medical advice, not investment advice. The event-study step exists in code but has not yet been run on real prices.">
+<meta name="twitter:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" translate="no">Emma Zhao</a>
+    <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+<header class="case-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/#work">Selected work</a></p>
+    <h1>Pharma Event Radar</h1>
+    <p class="kicker">Market-event intelligence for one drug market, starting with obesity and GLP-1 drugs</p>
+    <div class="row">
+      <div class="main">
+        <p class="lede">Every day a pipeline pulls free public sources, turns everything into one event schema, links drugs and companies, labels each event’s type and its polarity for each entity, groups duplicate reports into stories, scores importance, screens FAERS for drug-safety reporting signals, and publishes a static dashboard, a weekly brief and feeds. It is a research prototype: not medical advice, not investment advice. The event-study step exists in code but has not yet been run on real prices.</p>
+        <p class="actions"><a class="button" href="https://emmazhao422.github.io/pharma-event-radar/" rel="noopener">Open Pharma Event Radar</a> <a class="quiet" href="https://github.com/EmmaZhao422/pharma-event-radar" rel="noopener">Source on GitHub</a> </p>
+      </div>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, research prototype</span></dd></div><div><dt>Scope</dt><dd>First market: obesity, GLP-1 and incretin drugs (Wegovy, Zepbound, Foundayo, the late-stage pipeline and their sponsors)</dd></div><div><dt>Sources</dt><dd>openFDA, FDA and EMA feeds, the Federal Register, SEC EDGAR, Nasdaq Nordic, PR Newswire, trade-press feeds, Europe PMC and FAERS counts</dd></div><div><dt>Built with</dt><dd>Python, pandas, scikit-learn, SQLite, GitHub Actions, a static dashboard with RSS and JSON feeds</dd></div></dl>
+    </div>
+  </div>
+</header>
+<section class="band review" aria-labelledby="review-h">
+  <div class="wrap row">
+    <h2 class="label" id="review-h">Review status</h2>
+    <p class="main callout">The first version of the code was written by an AI model in one day, at my direction, and has not been reviewed line by line by a person. A second AI session reviewed it the same day and found and fixed two critical problems. That is not a human review. I have not yet verified the market file, the labels or the statistics.</p>
+  </div>
+</section>
+<section class="band " id="problem" aria-labelledby="problem-h">
+  <div class="wrap row">
+    <h2 class="label" id="problem-h">The problem</h2>
+    <div class="main prose"><p>People who follow a drug class need to know what changed, for whom it matters and how sure the tool is, without reading forty feeds. Most market-moving facts in pharma are state changes in official records: a new Drugs@FDA row, a recall, a shortage entry, a Federal Register rule, an 8-K. Those can be detected with exact dates and no language model, so the project reads registries first and news second.</p></div>
+  </div>
+</section>
+<section class="band " id="built" aria-labelledby="built-h">
+  <div class="wrap row">
+    <h2 class="label" id="built-h">What was built</h2>
+    <div class="main prose"><ul class="plain"><li>24 source adapters behind one interface, with a polite client: rate limits, retries, and robots.txt rules honoured with no bypass.</li><li>One event schema with 17 event types and a polarity for each entity. Every event shows how its type was decided: source structure, named rules, or a calibrated text model.</li><li>Story clustering that joins duplicate reports, and links a registry row to the company announcement about it.</li><li>A FAERS safety screen: PRR, ROR, an Information Component with shrinkage, false-discovery control, quarterly trends and change points. The review added a negative-control calibration and a background that leaves the drug class out.</li><li>Event-study code (market model, abnormal returns, several test statistics), verified against textbook formulas on synthetic data only.</li><li>A static dashboard, a weekly brief, and RSS and JSON feeds, refreshed twice a day by GitHub Actions without any secrets.</li><li>A second market definition that runs through the same code in the tests, to show that adding a market needs no Python changes.</li></ul></div>
+  </div>
+</section>
+<section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
+  <div class="wrap row">
+    <h2 class="label" id="who-did-what-h">Who did what</h2>
+    <div class="wide ledger">
+      <div class="col"><h3>What I did</h3><ul><li>Conceived the project</li><li>Chose the market and the requirements: methods, sources, outputs, and the rule that it runs without secrets</li><li>Own the repository</li><li>Still to do: the nine-item verification checklist in the README, from the market file and the labels to the statistics</li></ul></div>
+      <div class="col"><h3>What AI did</h3><ul><li>Claude wrote the initial code, tests, market configuration, documentation and README on 12 December 2026, ran the first live ingest and produced the first results</li><li>A separate AI research pass collected the source notes and the 37 dated seed events</li><li>A second Claude session, which had not written the code, reviewed it the same day: it re-derived the statistics, fixed what the review lists as fixed, and added the calibration analyses and a held-out evaluation protocol</li><li>A separate AI session redesigned the front end</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="band " id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap row">
+    <h2 class="label" id="evidence-h">Evidence</h2>
+    <div class="wide">
+      <table class="evidence">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
+        <tbody>
+<tr><th scope="row">718 events</th><td>Events in the live data, grouped into 627 stories and dated 23 December 2023 to 14 December 2026</td><td>A count of what free, permitted sources returned, as read on 14 December 2026. News coverage is thin by design, so this is not the whole market.</td></tr>
+<tr><th scope="row">0.865</th><td>Share of event-type labels that agree with a gold set of 37 real events (Cohen’s kappa 0.84)</td><td>A development-set number on AI-assigned labels. The first run scored 0.51, and the rules were then changed after reading the errors. No untouched test set exists yet.</td></tr>
+<tr><th scope="row">257 of 418</th><td>Drug and reaction pairs that meet the safety screening rule in FAERS (data version 2026-10-28)</td><td>Reporting statistics. Not incidence, not relative risk, not evidence of causation. A screen, never a risk estimate.</td></tr>
+<tr><th scope="row">13 of 79</th><td>Negative-control pairs (a watched drug with a reaction that has no known link to it) that still meet the screening rule</td><td>An empirical false-positive rate of 16%. The control list was chosen by an AI and needs a clinician.</td></tr>
+<tr><th scope="row">2 of 2</th><td>Critical problems found by the independent AI review that were fixed in the same round; 5 of 7 high-severity findings were also fixed</td><td>Found and fixed by an AI reviewer. Nothing in the review has been checked by a person.</td></tr>
+<tr><th scope="row">0</th><td>Event studies run on real share prices</td><td>All event-study numbers so far come from synthetic series. The live data file reports the event study as unavailable: no price data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="band " id="limits" aria-labelledby="limits-h">
+  <div class="wrap row">
+    <h2 class="label" id="limits-h">Limits and next steps</h2>
+    <div class="main prose"><ul class="plain"><li>ClinicalTrials.gov is not ingested, because its robots.txt disallows the API path. Trial milestones appear only when a company announces them.</li><li>News is thin: only free sources that permit automated access. Lilly’s own announcements are largely missing while Novo’s are present, which biases anything that compares the two.</li><li>A robots.txt rule was once not honoured: a parser bug let the first scheduled run fetch ClinicalTrials.gov’s API. The bug was fixed and the data removed.</li><li>SEC filings are not refreshed by the scheduled run until a contact address is set for it.</li><li>Polarity is a prior, not a surprise measure: a positive readout that disappoints expectations is still labeled positive.</li><li>Next: a human-labeled held-out set, and the first event-study table on real prices.</li></ul></div>
+  </div>
+</section>
+<nav class="band pager" aria-label="More case studies">
+  <div class="wrap row">
+    <p class="label">Keep reading</p>
+    <div class="wide pair">
+      <a href="/work/glp1-writers/"><span>Previous</span><strong>GLP-1 Writers</strong></a>
+      <a href="/work/pharma-talent-atlas/"><span>Next</span><strong>Pharma Talent Atlas</strong></a>
+    </div>
+  </div>
+</nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Designed and built by Claude (AI) at Emma’s direction, December 2026. Each project page says who did what.</p>
+    <p><a href="mailto:zz409@duke.edu">zz409@duke.edu</a> <span class="sep" aria-hidden="true">/</span> <a href="https://github.com/EmmaZhao422" rel="noopener">GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="https://www.linkedin.com/in/emma-zhao-048043437/" rel="noopener">LinkedIn</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

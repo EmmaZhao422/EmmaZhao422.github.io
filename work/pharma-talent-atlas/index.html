@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Talent Atlas, a case study | Emma Zhao</title>
+<meta name="description" content="A polite crawler and longitudinal database of job postings from the 50 largest pharma companies.">
+<meta name="robots" content="noindex, nofollow">  <!-- REVIEW GATE: remove this line (and fix robots.txt) once Emma has approved the copy -->
+<link rel="canonical" href="https://emmazhao422.github.io/work/pharma-talent-atlas/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emma Zhao">
+<meta property="og:title" content="Pharma Talent Atlas, a case study | Emma Zhao">
+<meta property="og:description" content="A polite crawler and longitudinal database of job postings from the 50 largest pharma companies.">
+<meta property="og:url" content="https://emmazhao422.github.io/work/pharma-talent-atlas/">
+<meta property="og:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pharma Talent Atlas, a case study | Emma Zhao">
+<meta name="twitter:description" content="A polite crawler and longitudinal database of job postings from the 50 largest pharma companies.">
+<meta name="twitter:image" content="https://emmazhao422.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="I put AI to work on pharma and market questions, then check what it claims. Emma Zhao, emmazhao422.github.io">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" translate="no">Emma Zhao</a>
+    <nav aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#working-with-ai">Working with AI</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+<header class="case-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/#work">Selected work</a></p>
+    <h1>Pharma Talent Atlas</h1>
+    <p class="kicker">A polite crawler and daily record of job postings at the 50 largest pharma companies</p>
+    <div class="row">
+      <div class="main">
+        <p class="lede">A polite crawler and longitudinal database of job postings from the 50 largest pharma companies. It takes a daily snapshot of each covered company’s public postings, works out when every posting opened, changed and closed, and tags what each one asks for: function, seniority, modality, techniques, therapeutic area and site. Today 34 of the 50 companies are covered and the record holds three crawl days, so anything that needs history is still thin.</p>
+        <p class="actions"><a class="button" href="https://emmazhao422.github.io/pharma-talent-atlas/" rel="noopener">Open Pharma Talent Atlas</a> <a class="quiet" href="https://github.com/EmmaZhao422/pharma-talent-atlas" rel="noopener">Source on GitHub</a> </p>
+      </div>
+      <dl class="note facts"><div><dt>Status</dt><dd><span class="status status-live">Live, early data</span></dd></div><div><dt>Scope</dt><dd>34 of 50 registry companies have a verified, permitted route; 16 have none</dd></div><div><dt>Sources</dt><dd>Public postings only: career-site sitemaps with JobPosting markup, SuccessFactors career sites, and the Eightfold and Greenhouse public job APIs</dd></div><div><dt>Built with</dt><dd>Python, pandas, scikit-learn, DuckDB, Parquet, GitHub Actions, a static dashboard</dd></div></dl>
+    </div>
+  </div>
+</header>
+<section class="band review" aria-labelledby="review-h">
+  <div class="wrap row">
+    <h2 class="label" id="review-h">Review status</h2>
+    <p class="main callout">The first version was written by an AI model in one session, at my direction. An independent AI pass reviewed it the same day and fixed serious problems it found. No person has reviewed any of it yet, and no person has checked any label.</p>
+  </div>
+</section>
+<section class="band " id="problem" aria-labelledby="problem-h">
+  <div class="wrap row">
+    <h2 class="label" id="problem-h">The problem</h2>
+    <div class="main prose"><p>A single scrape shows what is open today. A daily record can show how long research roles stay open compared with commercial ones, when a company starts asking for radiopharmaceutical chemists, and which sites are growing. Hiring is one of the few R&amp;D signals that is public and early.</p></div>
+  </div>
+</section>
+<section class="band " id="built" aria-labelledby="built-h">
+  <div class="wrap row">
+    <h2 class="label" id="built-h">What was built</h2>
+    <div class="main prose"><ul class="plain"><li>A registry of the 50 companies that records each route, its status and the evidence for it.</li><li>A polite client: robots.txt honoured per URL, at most one request every two seconds per host, hard request budgets. A bot challenge, a 429 or a 403 is a stop sign: the route is recorded as gated and left alone.</li><li>Daily snapshots stored as small, byte-deterministic files, so the git history is the dataset’s history.</li><li>A lifecycle engine: a posting counts as closed only after it is missing from two consecutive complete crawls. Partial, failed, gated, empty and capped crawls are never evidence of absence.</li><li>Repost detection, so a near-identical posting at the same site is linked to the earlier one and not counted as new demand.</li><li>Tags for function, seniority, modality, skills and therapeutic area, from rules, a small text model and a pharma ontology.</li><li>A static dashboard: coverage and crawl health, a page per company, an explorer, posting-duration curves, a searchable posting table that links to the original postings, and downloads.</li><li>Description text is not republished, and recruiter and hiring-manager fields are not read.</li></ul></div>
+  </div>
+</section>
+<section class="band " id="who-did-what" aria-labelledby="who-did-what-h">
+  <div class="wrap row">
+    <h2 class="label" id="who-did-what-h">Who did what</h2>
+    <div class="wide ledger">
+      <div class="col"><h3>What I did</h3><ul><li>Conceived and direct the project</li><li>Own the repository</li><li>Still to do: verify the registry, the labels and the ontology, the statistical choices and the legal review items listed in the README</li></ul></div>
+      <div class="col"><h3>What AI did</h3><ul><li>Claude wrote the initial code, tests, registry conversion and documentation on 12 December 2026, in one session</li><li>A separate AI research pass produced the company and ATS registry and the background notes</li><li>A third, independent AI pass reviewed the result the same day, judged the validation samples and made the fixes listed in the review</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="band " id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap row">
+    <h2 class="label" id="evidence-h">Evidence</h2>
+    <div class="wide">
+      <table class="evidence">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead>
+        <tbody>
+<tr><th scope="row">34 of 50</th><td>Registry companies with a verified, permitted route</td><td>The 16 without one include Pfizer, Gilead, Regeneron, Biogen and Vertex, so nothing here describes the top 50 as a whole.</td></tr>
+<tr><th scope="row">22,518</th><td>Open postings on the latest crawl, as read on 14 December 2026</td><td>Postings are not hires. Some sitemaps cover a whole conglomerate or plasma-collection centres, so the count includes roles outside pharma research and development.</td></tr>
+<tr><th scope="row">3</th><td>Crawl days in the record</td><td>Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.</td></tr>
+<tr><th scope="row">92% and 81%</th><td>Function tags and modality tags judged right in a fresh sample of 40 real postings, after fixes</td><td>Judged by an AI, not by a person. The first sample of 60 scored 76% and 64%. Intervals are about 10 to 20 points either way, and nobody has measured what the tags miss.</td></tr>
+<tr><th scope="row">12% to 37%</th><td>Where a share shown as 16% among covered postings could fall for all 50 companies</td><td>Worst-case bounds from the coverage-bias report. The gaps are not random.</td></tr>
+<tr><th scope="row">7</th><td>Most-severe findings in the independent AI review, including a block that could be stored as a complete crawl with zero postings</td><td>The review marks six as fixed in the code. The seventh, third-party personal data, was removed from the files but is still in the git history.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="band " id="limits" aria-labelledby="limits-h">
+  <div class="wrap row">
+    <h2 class="label" id="limits-h">Limits and next steps</h2>
+    <div class="main prose"><ul class="plain"><li>Postings are not hires. A posting can be cancelled, filled internally, kept open as a talent pipeline, or cover several hires.</li><li>Coverage is partial and biased. The missing companies are mostly those whose only route is a gated Workday tenant, plus most hiring in Japan and China.</li><li>No history before 12 December 2026.</li><li>One description in five is not English and is tagged only partially. Skill and therapeutic-area tags are unvalidated.</li><li>The first commit contained some third-party personal data. It was removed from the files but is still in the git history; removing it needs a history rewrite, which has not been done.</li><li>No site’s terms of use have been read. Following robots.txt is not the same as following the terms.</li></ul></div>
+  </div>
+</section>
+<nav class="band pager" aria-label="More case studies">
+  <div class="wrap row">
+    <p class="label">Keep reading</p>
+    <div class="wide pair">
+      <a href="/work/pharma-event-radar/"><span>Previous</span><strong>Pharma Event Radar</strong></a>
+      <a href="/work/openbayes-pipelines/"><span>Next</span><strong>Document and dataset pipelines</strong></a>
+    </div>
+  </div>
+</nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Designed and built by Claude (AI) at Emma’s direction, December 2026. Each project page says who did what.</p>
+    <p><a href="mailto:zz409@duke.edu">zz409@duke.edu</a> <span class="sep" aria-hidden="true">/</span> <a href="https://github.com/EmmaZhao422" rel="noopener">GitHub</a> <span class="sep" aria-hidden="true">/</span> <a href="https://www.linkedin.com/in/emma-zhao-048043437/" rel="noopener">LinkedIn</a> <span class="sep" aria-hidden="true">/</span> <a href="/#work">All work</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -22,6 +22,11 @@
   font-style: italic;
   font-display: swap;
 }
+/* Metric-matched system fallbacks, so text keeps its line breaks while the web fonts load
+   (measured in Chrome: Archivo at 76 to 88% width is 0.78 to 0.90 of Arial; STIX Two Text is 1.047 of Times). */
+@font-face { font-family: "Archivo Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); font-weight: 100 599; size-adjust: 82%; }
+@font-face { font-family: "Archivo Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold"); font-weight: 600 900; size-adjust: 80%; }
+@font-face { font-family: "STIX Fallback"; src: local("Times New Roman"), local("Liberation Serif"), local("Times"); size-adjust: 104.7%; }
 
 :root {
   color-scheme: light;
@@ -33,8 +38,8 @@
   --accent: #b3124c;     /* reviewer's carmine */
   --mark: #f3d3df;       /* carmine, as a highlighter */
 
-  --sans: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --serif: "STIX Two Text", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Archivo", "Archivo Fallback", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --serif: "STIX Two Text", "STIX Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
   --gutter: 11rem;
   --measure: 40rem;
@@ -115,6 +120,7 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .theme { font: inherit; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.35rem 0.75rem; cursor: pointer; }
 .theme:hover { border-color: var(--ink); }
 @media (max-width: 51.99rem) {
+  .bar { reading-flow: flex-visual; }  /* keyboard order follows the visual order where the button sits above the links */
   .bar nav { order: 3; width: 100%; }
   .bar nav ul { gap: 0 1.05rem; flex-wrap: nowrap; }
   .bar nav a { padding-block: 0.6rem; font-stretch: 78%; white-space: nowrap; }
@@ -227,7 +233,8 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 @media (min-width: 36rem) { .skills > div, .contact > div { grid-template-columns: 11rem minmax(0, 1fr); } }
 .skills dt, .contact dt, .facts dt { font-family: var(--sans); font-stretch: 84%; font-weight: 650; font-size: 1rem; padding-top: 0.12rem; }
 .contact { margin-top: 1.75rem; }
-.contact a { overflow-wrap: anywhere; }
+.contact a { overflow-wrap: anywhere; display: inline-block; padding-block: 0.3rem; }
+.contact dd { margin-block: -0.3rem; }
 
 /* ---- prose ---- */
 .prose p + p { margin-top: 1em; }
@@ -281,6 +288,8 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 @media (min-width: 44rem) { .pair { grid-template-columns: 1fr 1fr; } .pair a + a { border-left: 1px solid var(--rule); padding-left: 1.5rem; } }
 
 .lost .plain { margin-top: 2rem; }
+.lost .plain a, .crumb a { display: inline-block; padding-block: 0.25rem; }
+.print-only { display: none; }
 
 /* ---- footer ---- */
 .site-footer { margin-top: 3rem; padding-block: 2.25rem 3rem; border-top: 2px solid var(--ink); font-family: var(--sans); font-stretch: 86%; font-size: 0.95rem; color: var(--muted); }
@@ -289,8 +298,78 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .foot a { color: var(--ink); padding-block: 0.3rem; display: inline-block; }
 .foot .sep { margin-inline: 0.5rem; color: var(--rule); }
 
+/* ---- print ----
+   The home page prints as a one-page profile (Letter or A4): name and contact line, the headline, the ask,
+   the work register, experience, education and skills. Long-form parts stay on the web. Case studies print in full. */
 @media print {
-  .site-header nav, .theme, .pager, .actions { display: none; }
-  body { background: #fff; color: #000; font-size: 11pt; }
-  .band { padding-block: 1.5rem; }
+  @page { margin: 9mm 12mm; }
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --rule: #999; --accent: #000; --mark: #eee;
+  }
+  html { font-size: 12px; }
+  body { background: #fff; color: #000; font-size: 9pt; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip, .site-header, .theme, .pager, .actions, .site-footer .foot p:last-child { display: none !important; }
+  .print-only { display: block; }
+  a { text-decoration: none; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .row { display: block; }
+  .band { padding: 0; margin-top: 5pt; }
+  .band > .row::before { content: none; }
+  .label { font-size: 10.5pt; padding: 0 0 2pt; border-bottom: 1.2pt solid #000; margin-bottom: 3pt; break-after: avoid; }
+  .sub { font-size: 9pt; margin-top: 4pt; padding-bottom: 1pt; border-bottom: 0.5pt solid #000; break-after: avoid; }
+  .entry, .job, .ledger, .evidence tr, .principles li, .callout, .facts > div { break-inside: avoid; }
+  .site-footer { margin-top: 5pt; padding: 3pt 0 0; border-top: 0.5pt solid #000; font-size: 7.5pt; }
+  .callout { border: 0.8pt solid #000; padding: 6pt 8pt; }
+  .hero, .case-head { padding: 0; }
+  .hero h1, .case-head h1 { font-size: 21pt; line-height: 1.02; max-width: none; }
+  .hero-row, .case-head .row, .lost .row { margin-top: 6pt; }
+  .lede { font-size: 10pt; line-height: 1.35; }
+  .facts { margin-top: 6pt; }
+  .ledger { grid-template-columns: 1fr 1fr; max-width: none; border-top-width: 1.2pt; }
+  .ledger .col { padding: 5pt 8pt 6pt 0; }
+  .evidence { max-width: none; }
+  .evidence tbody th { font-size: 11pt; }
+  .evidence tbody th, .evidence td { padding: 4pt 8pt 4pt 0; }
+
+  /* the one-page profile */
+  .home .print-id { display: flex; flex-wrap: wrap; gap: 0 14pt; align-items: baseline; font-family: var(--sans); font-stretch: 86%; font-size: 9pt; padding-bottom: 3pt; border-bottom: 1.2pt solid #000; margin-bottom: 6pt; }
+  .home .print-id strong { font-size: 15pt; font-weight: 750; font-stretch: 80%; margin-right: auto; }
+  .home .hero h1 { font-size: 16pt; }
+  .home .lede { font-size: 9pt; line-height: 1.3; }
+  .home .seeking, .home .seeking p { font-size: 8.8pt; }
+  .home .seeking { margin-top: 5pt; padding: 0; background: none; color: #000; }
+  .home .seeking h2 { font-size: 9.5pt; display: inline; }
+  .home .seeking h2::after { content: ": "; }
+  .home .seeking p { display: inline; margin: 0; }
+  .home .margin-notes, .home .intro, .home .sub-more, .home .more, .home #working-with-ai, .home #contact, .home .links, .home #skills .note { display: none !important; }
+  .home .index { margin-top: 0; border-top: 0; }
+  .home .entry { grid-template-columns: 8.6rem minmax(0, 1fr) 17.5rem; gap: 0 9pt; padding: 1.3pt 0; margin: 0; border-bottom: 0.5pt solid #bbb; align-items: baseline; }
+  .home .entry h3 { font-size: 9.5pt; line-height: 1.15; }
+  .home .entry .kicker { max-width: none; font-size: 8.2pt; line-height: 1.22; }
+  .home .state { margin: 0; display: block; font-size: 7.5pt; }
+  .home .status, .home .check { font-size: 7.2pt; line-height: 1.2; }
+  .home .check { display: inline; padding-left: 0; }
+  .home .check::before { content: " · "; }
+  .home .state .status { display: inline; }
+  .home .state .status::before { display: inline-block; margin-right: 0.4em; }
+  .home .index-dev .kicker { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .home .sub-dev { display: none; }
+  .home .timeline { border-top: 0; }
+  .home .job { grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0 9pt; padding: 1.4pt 0; border-bottom: 0.5pt solid #bbb; }
+  .home .when { font-size: 8pt; padding-top: 1pt; }
+  .home .when .place { display: block; }
+  .home .when .place::before { content: none; }
+  .home .what h3 { font-size: 9.5pt; display: inline; }
+  .home .role { display: inline; margin: 0; font-size: 8.5pt; }
+  .home .role::before { content: " · "; font-style: normal; }
+  .home .what ul { margin-top: 1.5pt; }
+  .home .what li { font-size: 7.8pt; line-height: 1.18; padding-left: 0.9em; }
+  .home .what li + li { margin-top: 0.8pt; }
+  .home .what li::before { top: 0.6em; width: 0.4em; border-top-width: 1pt; }
+  .home .compact .job { padding: 1.5pt 0; }
+  .home .compact .what p { font-size: 8pt; line-height: 1.22; }
+  .home .skills > div { grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0 9pt; padding: 1.2pt 0; border-bottom: 0.5pt solid #bbb; font-size: 8.2pt; }
+  .home .skills > div:first-child { border-top: 0; }
+  .home .skills dt { font-size: 8.5pt; padding: 0; }
 }

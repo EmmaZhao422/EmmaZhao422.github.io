@@ -4,7 +4,7 @@
   "site_url": "https://emmazhao422.github.io",
   "email": "zz409@duke.edu",
   "github": "https://github.com/EmmaZhao422",
-  "linkedin": "",
+  "linkedin": "https://www.linkedin.com/in/emma-zhao-048043437/",
   "resume_pdf": "/Emma_Zhao_Resume.pdf",
 
   "trial_watch_live": "https://emmazhao422.github.io/trial-watch/",
@@ -19,8 +19,11 @@
   "earth_diary_repo": "https://github.com/EmmaZhao422/earth-diary",
   "micromove_repo": "https://github.com/EmmaZhao422/micromove",
 
+  "pharma_event_radar_live": "https://emmazhao422.github.io/pharma-event-radar/",
   "pharma_event_radar": "https://github.com/EmmaZhao422/pharma-event-radar",
+  "pharma_talent_atlas_live": "https://emmazhao422.github.io/pharma-talent-atlas/",
   "pharma_talent_atlas": "https://github.com/EmmaZhao422/pharma-talent-atlas",
-  "agent_office": "https://github.com/EmmaZhao422/agent-office",
-  "agent_office_live": "https://emmazhao422.github.io/agent-office/"
+  "agent_office_live": "https://emmazhao422.github.io/agent-office/",
+  "agent_office_agents": "https://emmazhao422.github.io/agent-office/agents/",
+  "agent_office": "https://github.com/EmmaZhao422/agent-office"
 }

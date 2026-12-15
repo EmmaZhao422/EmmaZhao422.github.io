@@ -59,6 +59,8 @@ Motion: one moment. On the home page the three margin notes arrive in sequence a
 2. **Round 2** (`r2-*`): fixed spacing so each rule sits directly above its section; navigation fits one line at 390 px; added the checking line to each work row; replaced the callout with the ink block. Found: ledger column headings misaligned by 1 px; margin notes touched the ask block on tablet; lede wrapped raggedly; "checked by a person" overstated a review that was partly done by AI.
 3. **Round 3** (`r3-*`): fixed those. Found: the 404 headline collided with its paragraph; units split across lines on mobile ("1.99 / TB"). Fixed both (`final-*`).
 
+4. **Round 4, 2026-12-14** (a second AI session; details and the QA table in `BUILD_NOTES.md`): two new case studies in the same form; the work register grew to seven rows plus Agent Office under "Also live"; small-screen focus order, tap-target sizes, page-title length, link names and font-swap reflow fixed; a print layout that turns the home page into a one-page profile. The print page keeps the register idea (ruled rows, status mark and checking line per project) and drops colour.
+
 ## Checks run
 
 - Nu HTML Checker (vnu) on all pages, CSS and SVG: no errors.

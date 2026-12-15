@@ -2,7 +2,7 @@
 
 Emma Zhao's portfolio site. Plain HTML and CSS, one small script for the dark-mode switch, no framework, no tracking, no third-party requests.
 
-Built by Claude (AI) at Emma's direction on 2026-12-12. Emma has not yet reviewed the wording. See "What Emma must verify" below before publishing.
+Built by Claude (AI) at Emma's direction on 2026-12-12; a second AI round on 2026-12-14 added two case studies, QA fixes and a print layout. Emma has not yet reviewed the wording. See "What Emma must verify" below before publishing.
 
 ## Structure
 
@@ -17,7 +17,7 @@ assets/og.png          link-preview image
 favicon.svg            EZ monogram
 
 index.html             generated: home page
-work/<name>/index.html generated: five case studies
+work/<name>/index.html generated: seven case studies
 404.html               generated: not-found page
 sitemap.xml robots.txt generated
 
@@ -25,7 +25,8 @@ tools/check.py         link, heading, contrast and banned-word checks
 tools/claims.py        prints the table of every statement and its source
 tools/shoot.py         screenshots (needs Playwright and Chrome)
 tools/og.py            regenerates assets/og.png from the headline
-design-notes/          design decisions, reference notes, screenshots
+tools/review_list.py   regenerates design-notes/REVIEW_FOR_EMMA.md (first-person sentences to approve, in Chinese)
+design-notes/          design decisions, build notes with the claims table, the review checklist, screenshots
 ```
 
 The generated pages are committed, so GitHub Pages serves the repository as it is. `.nojekyll` tells Pages not to process it.
@@ -49,8 +50,9 @@ Notes on `site.json`:
 
 - An item is either plain text or `{"t": "the text", "src": "where the fact comes from"}`. `src` is never shown on the site. Keep it up to date; it is how a claim gets traced.
 - To add a case study, copy one object in the `work` list, give it a new `slug`, and rebuild. The page, the index row, the sitemap entry and the previous/next links follow.
-- The three projects in development are in `in_development`; their links are `pharma_event_radar`, `pharma_talent_atlas`, `agent_office` and `agent_office_live` in `links.json`. When one goes live, change its link there, or move it into `work` with a full case study.
-- Leave a link empty (`""`) in `links.json` to hide it. LinkedIn is empty for now (see below).
+- Pharma Event Radar and Pharma Talent Atlas became full case studies on 2026-12-14. Agent Office is the one entry left in `in_development` (shown under the heading in `in_development_title`); its links are `agent_office_live`, `agent_office` and `agent_office_agents` in `links.json`.
+- Live figures on the two new pages are dated. Their sources, and the value each number has in its source, are in `design-notes/BUILD_NOTES.md`.
+- Leave a link empty (`""`) in `links.json` to hide it.
 
 ## Deploy to GitHub Pages
 
@@ -71,13 +73,18 @@ Everything in the repository is public once deployed, including `content/site.js
 
 ## What Emma must do before publishing
 
-- **Add the resume.** Put the PDF at the top level as `Emma_Zhao_Resume.pdf`. Until then the "Download resume (PDF)" link leads to the 404 page. Check that the PDF itself has no phone number if she does not want one public.
-- **Confirm the LinkedIn address.** Her records contain two different profile addresses, so the link is switched off. Put the correct URL in `links.json` under `linkedin` and rebuild.
+- ~~Add the resume.~~ Done 2026-12-14: `Emma_Zhao_Resume.pdf` at the top level is the file Emma supplied (her base resume with the phone number removed at her request; one page). To replace it, overwrite the file under the same name; `tools/check.py` fails if it is missing.
+- ~~Confirm the LinkedIn address.~~ Done 2026-12-14: Emma gave the address in `links.json` under `linkedin`; it shows in the contact section, the footer and the printed profile.
+- **Approve or rewrite every first-person sentence.** `design-notes/REVIEW_FOR_EMMA.md` lists them by page, in Chinese, with the source of each fact.
 - **Read every claim.** `python3 tools/claims.py` prints each statement on the site next to its source. Facts about work experience come from the base resume, the evidence library and the LinkedIn backup. Facts about the live projects come from each project's README on GitHub as it stood on 2026-12-12; if a README changes, the site should too.
 - **Rewrite "How I work with AI" in her own words.** It is assembled from documented practice, but it speaks in the first person.
 - **Decide about GLP-1 Writers.** Its page says, truthfully, that she has not yet reviewed the first release. Either review the project and update the page, or accept that wording.
 - **Check what may be public** from the OpenBayes internship (corpus sizes, the snapshot success rate, the benchmark).
 - **Add a who-did-what note for Earth Diary** if AI wrote part of it; its README does not say.
+
+## Printing
+
+The home page prints as a one-page profile (Letter or A4): File, Print in the browser. What is shown and hidden is described in `design-notes/BUILD_NOTES.md`. It was checked in Chrome only.
 
 ## Rules the content follows
 
@@ -85,7 +92,7 @@ Everything in the repository is public once deployed, including `content/site.js
 - Numbers keep their unit and scope (a corpus size is not a completed count; a snapshot is not a final rate).
 - Where AI did the work, the page says so.
 
-`tools/check.py` fails the build check if a GPA, the phone number, the other campus name or a LinkedIn link appears in the pages. Remove the LinkedIn line from its banned list when the address is confirmed.
+`tools/check.py` fails the build check if a GPA, the phone number or the other campus name appears in the pages, if a LinkedIn address other than the confirmed one appears, or if the resume PDF is missing.
 
 ## Design
 
